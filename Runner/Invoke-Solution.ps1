@@ -1,5 +1,5 @@
-$year = "2025"
-$day = "09";
+$year = "2026"
+$day = "01";
 
 $ideCodingPath = Join-Path $PSScriptRoot "..\\$year"
 $sourceFile = Join-Path $ideCodingPath "Day$($day).cs"
