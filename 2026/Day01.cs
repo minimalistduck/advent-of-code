@@ -19,6 +19,7 @@ public static class DayOneProgram
     {
       result[x] = result[x] + 1;
     }
+    return result;
   }
   
   private static void SolvePartOne(Dictionary<string, int> counts)
