@@ -18,12 +18,12 @@ public static class DayOneProgram
     {
       counter[x] = counter[x] + 1;
     }
-    var operands = counter.OrderByDescending(kvp => kvp.Value).Take(3);
+    var operands = counter.OrderByDescending(kvp => kvp.Value).Take(3).Select(kvp => int.Parse(kvp.Key));
     
     var partOne = 1;
     foreach (var o in operands)
     {
-      partOne *= int.Parse(o);
+      partOne *= o;
     }
 
     Console.WriteLine(partOne);
