@@ -23,7 +23,7 @@ public static class DayOneProgram
     var partOne = 1;
     foreach (var o in operands)
     {
-      partOne *= o;
+      partOne *= int.Parse(o);
     }
 
     Console.WriteLine(partOne);
