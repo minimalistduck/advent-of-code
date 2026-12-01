@@ -3,22 +3,27 @@ public static class DayOneProgram
   public static void Main(string[] args)
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
-
-    SolvePartOne(lines);
+    var counts = CountIds(lines);
+    SolvePartOne(counts);
+    SolvePartTwo(counts);
   }
 
-  private static void SolvePartOne(string[] lines)
+  private static Dictionary<string, int> CountIds(string[] lines)
   {
-    var counter = new Dictionary<string, int>();
+    var result = new Dictionary<string, int>();
     foreach (var x in lines)
     {
-      counter[x] = 0;
+      result[x] = 0;
     }
     foreach (var x in lines)
     {
-      counter[x] = counter[x] + 1;
+      result[x] = result[x] + 1;
     }
-    var operands = counter.OrderByDescending(kvp => kvp.Value).Take(3).Select(kvp => int.Parse(kvp.Key));
+  }
+  
+  private static void SolvePartOne(Dictionary<string, int> counts)
+  {
+    var operands = counts.OrderByDescending(kvp => kvp.Value).Take(3).Select(kvp => int.Parse(kvp.Key));
     
     var partOne = 1;
     foreach (var o in operands)
@@ -29,9 +34,15 @@ public static class DayOneProgram
     Console.WriteLine(partOne);
   }
 
-  private static void SolvePartTwo(string[] lines)
+  private static void SolvePartTwo(Dictionary<string, int> counts)
   {
-    var partTwo = 0;
+    var operands = counts.OrderBy(kvp => kvp.Value).Take(3).Select(kvp => int.Parse(kvp.Key));
+    
+    var partTwo = 1;
+    foreach (var o in operands)
+    {
+      partTwo *= o;
+    }
 
     Console.WriteLine(partTwo);
   }
