@@ -16,8 +16,8 @@ public static class DayTwoProgram
       for (var d=1; d<=6; d++)
       {
         var key = new char[2];
-        var key[0]=seq[i];
-        var key[1]=seq[i+d];
+        key[0]=seq[i];
+        key[1]=seq[i+d];
         dists[new string(key)] = d;
       }
     }
