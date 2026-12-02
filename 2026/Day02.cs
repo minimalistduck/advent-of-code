@@ -2,7 +2,7 @@ public static class DayTwoProgram
 {
   public static void Main(string[] args)
   {
-    var input = File.ReadAllText(args[1]);
+    var input = File.ReadAllText(args[1]).Trim();
 
     SolvePartOne(input);
   }
