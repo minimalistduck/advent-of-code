@@ -46,7 +46,7 @@ public static class DayTwoProgram
       counts[c]=path.Count(p => p==Colours[c]);
       Console.WriteLine($"{Colours[c]} {counts[c]}");
     }
-    if (counts.Min()==0)
+    if (counts[3]!=0)
     {
       throw new NotSupportedException();
     }
@@ -54,8 +54,8 @@ public static class DayTwoProgram
     partTwo += counts[0]*6; // r
     partTwo += 5 + (counts[5]-1)*6; // v
     partTwo += 5 + (counts[4]-1)*6; // b
-    partTwo += 5 + (counts[3]-1)*6; // g
-    partTwo += 5 + (counts[2]-1)*6; // y
+    //partTwo += 5 + (counts[3]-1)*6; // g
+    partTwo += 4 + (counts[2]-1)*6; // y
     partTwo += 5 + (counts[1]-1)*6; // o
     Console.WriteLine(partTwo);
   }
