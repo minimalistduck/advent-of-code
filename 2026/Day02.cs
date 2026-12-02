@@ -21,7 +21,13 @@ public static class DayTwoProgram
         dists[new string(key)] = d;
       }
     }
+
     var partOne = 0;
+    for (var p=1; p<path.Length; p++)
+    {
+      var step = new string(new char[] { path[p-1], path[p] });
+      partOne += dists[step];
+    }
 
     Console.WriteLine(partOne);
   }
