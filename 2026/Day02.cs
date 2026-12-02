@@ -22,11 +22,15 @@ public static class DayTwoProgram
       }
     }
 
+    var fromTo = new char[2];
+    fromTo[0] = 'r';
     var partOne = 0;
-    for (var p=1; p<path.Length; p++)
+    for (var p=0; p<path.Length; p++)
     {
-      var step = new string(new char[] { path[p-1], path[p] });
+      fromTo[1]=path[p];
+      var step = new string(fromTo);
       partOne += dists[step];
+      fromTo[0]=fromTo[1];
     }
 
     Console.WriteLine(partOne);
