@@ -44,6 +44,7 @@ public static class DayTwoProgram
     for (var c=0; c<Colours.Length; c++)
     {
       counts[c]=path.Count(p => p==Colours[c]);
+      Console.WriteLine($"{Colours[c]} {counts[c]}");
     }
     if (counts.Min()==0)
     {
