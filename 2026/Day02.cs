@@ -12,7 +12,7 @@ public static class DayTwoProgram
   private static void SolvePartOne(string path)
   {
     var dists = new Dictionary<string, int>();
-    var seq = Colours.Repeat(2).ToArray();
+    var seq = Colours.Concat(Colours).ToArray();
     for (var i=0; i<6; i++)
     {
       for (var d=1; d<=6; d++)
