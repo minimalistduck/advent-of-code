@@ -22,6 +22,45 @@ public static class DayThreeProgram
   private static void SolvePartTwo(char[,] grid, int width, int height)
   {
     var partTwo = 0;
+    
+    for (int x = 0; x < width - 1; x++)
+    {
+      for (int y = 0; y < height - 1; y++)
+      {
+        int maxSize = Math.Min(width - x - 1, height - y - 1);
+        for (int size = 1; size <= maxSize; size++)
+        {
+          // Iterate over the top line offsets, ranging
+          // from (size,0) to (1,size-1)
+          // TODO: Is sweeping 90 degrees enough?
+          // TODO: Can there be a square bigger than size, with all points in bounds?
+          for (int xShare = size; xShare > 0; xShare--)
+          {
+            int yShare = size-xShare;
+            // x,y is still the first corner
+            // TODO: Not sure about these - check the maths
+            int[] allX = new int[] { x, x+xShare, x+xShare-yShare, x-yShare };
+            int[] allY = new int[] { y, y+yShare, y+yShare+xShare, y-xShare };
+
+            // Check for all four corners being in bounds before looking up
+            if (allX.Any(n => n < 0 || n >= width))
+              continue;
+            if (allY.Any(n => n < 0 || n >= height))
+              continue;
+
+            bool isSquare = true;
+            for(int i = 0; i < allX.Length; i++)
+            {
+              isSquare = isSquare && grid[allX[i],allY[i]] == '#';
+            }
+            if (isSquare)
+            {
+              partTwo++;
+            }
+          }
+        }
+      }
+    }
 
     Console.WriteLine(partTwo);
   }
