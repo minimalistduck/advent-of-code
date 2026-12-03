@@ -6,7 +6,7 @@ jobs:
   solve:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
       - run: |
           .\Runner\Invoke-Solution.ps1
         shell: powershell
