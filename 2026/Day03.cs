@@ -23,12 +23,13 @@ public static class DayThreeProgram
   private static void SolvePartTwo(char[,] grid, int width, int height)
   {
     var partTwo = 0;
-    
+
+    // Points are bounds-checked
+    int maxSize = Math.Max(width, height);
     for (int x = 0; x < width - 1; x++)
     {
       for (int y = 0; y < height - 1; y++)
       {
-        int maxSize = Math.Min(width - x - 1, height - y - 1);
         for (int size = 1; size <= maxSize; size++)
         {
           // Iterate over the top line offsets, ranging
@@ -39,7 +40,6 @@ public static class DayThreeProgram
           {
             int d2 = size-d1;
             // x,y is still the first corner
-            // TODO: Not sure about these - check the maths
             int[] allX = new int[] { x, x+d1, x+d1-d2, x-d2 }; // 0  1  -2  -3
             int[] allY = new int[] { y, y+d2, y+d2+d1, y+d1 }; // 0  3  4   1
 
