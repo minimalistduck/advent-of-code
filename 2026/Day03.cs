@@ -24,7 +24,7 @@ public static class DayThreeProgram
   {
     var partTwo = 0;
 
-    // Points are bounds-checked
+    // Points are bounds-checked, so use the upper bound here
     int maxSize = Math.Max(width, height);
     for (int x = 0; x < width - 1; x++)
     {
@@ -34,8 +34,6 @@ public static class DayThreeProgram
         {
           // Iterate over the top line offsets, ranging
           // from (size,0) to (1,size-1)
-          // TODO: Is sweeping 90 degrees enough?
-          // TODO: Can there be a square bigger than size, with all points in bounds?
           for (int d1 = size; d1 > 0; d1--)
           {
             int d2 = size-d1;
