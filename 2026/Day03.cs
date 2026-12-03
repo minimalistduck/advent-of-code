@@ -34,7 +34,7 @@ public static class DayThreeProgram
     {
       for (int y = 0; y < height - 1; y++)
       {
-        int maxSize = Math.Min(width - x, height - y);
+        int maxSize = Math.Min(width - x - 1, height - y - 1);
         for (int size = 1; size <= maxSize; size++)
         {
           int x2 = x + size;
