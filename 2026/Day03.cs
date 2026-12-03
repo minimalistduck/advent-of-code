@@ -16,7 +16,8 @@ public static class DayThreeProgram
       }
     }
 
-    SolvePartOne(grid, width, height);
+    //SolvePartOne(grid, width, height);
+    SolvePartTwo(grid, width, height);
   }
 
   private static void SolvePartTwo(char[,] grid, int width, int height)
@@ -34,13 +35,13 @@ public static class DayThreeProgram
           // from (size,0) to (1,size-1)
           // TODO: Is sweeping 90 degrees enough?
           // TODO: Can there be a square bigger than size, with all points in bounds?
-          for (int xShare = size; xShare > 0; xShare--)
+          for (int d1 = size; d1 > 0; d1--)
           {
-            int yShare = size-xShare;
+            int d2 = size-d1;
             // x,y is still the first corner
             // TODO: Not sure about these - check the maths
-            int[] allX = new int[] { x, x+xShare, x+xShare-yShare, x-yShare };
-            int[] allY = new int[] { y, y+yShare, y+yShare+xShare, y-xShare };
+            int[] allX = new int[] { x, x+d1, x+d1-d2, x-d2 }; // 0  1  -2  -3
+            int[] allY = new int[] { y, y+d2, y+d2+d1, y+d1 }; // 0  3  4   1
 
             // Check for all four corners being in bounds before looking up
             if (allX.Any(n => n < 0 || n >= width))
