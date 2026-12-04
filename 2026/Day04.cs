@@ -66,6 +66,7 @@ public static class DayFourProgram
   {
     for (var offset = 0; offset < candidate.Length; offset++)
     {
+      var matched = true;
       for (var i = 0; i < entry.Length; i++)
       {
         if (entry[i] != '?')
@@ -74,12 +75,16 @@ public static class DayFourProgram
           var c = candidate[p];
           if (entry[i] != c)
           {
-            return false;
+            matched = false;
           }
         }
       }
+      if (matched)
+      {
+        return true;
+      }
     }
-    return true;
+    return false;
   }
 
   private static void SolvePartTwo(string[] lines)
