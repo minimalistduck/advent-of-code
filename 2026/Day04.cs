@@ -65,6 +65,10 @@ public static class DayFourProgram
 
     Console.WriteLine($"Part one has {singles} singles, {otherLengths} from simple matches and {remaining.Count} others");
     Console.WriteLine(singles + otherLengths);
+    foreach (var entry in remaining.Take(5))
+    {
+      Console.WriteLine(entry);
+    }
   }
 
   private static bool IsValid(string candidate, string entry)
