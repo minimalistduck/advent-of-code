@@ -51,6 +51,10 @@ public static class DayFourProgram
           }
         }
       }
+      if (minSize > 100)
+      {
+        throw new InvalidOperationException($"Failed to find a match from {longest} in {entry}");
+      }
       otherLengths += minSize;
     }
 
