@@ -26,10 +26,12 @@ public static class DayFourProgram
       }
     }
 
+    var worklist = remaining;
+    remaining = new Queue<string>();
     var otherLengths = 0;
-    while (remaining.Any())
+    while (worklist.Any())
     {
-      var entry = remaining.Dequeue();
+      var entry = worklist.Dequeue();
       var parts = entry.Split('?', StringSplitOptions.RemoveEmptyEntries);
       string longest = string.Empty;
       foreach (var part in parts)
@@ -51,14 +53,14 @@ public static class DayFourProgram
           }
         }
       }
-      if (minSize > 100)
+      if (minSize == int.MaxValue)
       {
-        throw new InvalidOperationException($"Failed to find a match from {longest} in {entry}");
+        remaining.Enqueue(entry);
       }
       otherLengths += minSize;
     }
 
-    //Console.WriteLine($"Part one has {singles} singles and {remaining.Count} others");
+    Console.WriteLine($"Part one has {singles} singles, {otherLengths} from simple matches and {remaining.Count} others");
     Console.WriteLine(singles + otherLengths);
   }
 
