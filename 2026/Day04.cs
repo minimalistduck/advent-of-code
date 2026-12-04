@@ -57,7 +57,10 @@ public static class DayFourProgram
       {
         remaining.Enqueue(entry);
       }
-      otherLengths += minSize;
+      else
+      {
+        otherLengths += minSize;
+      }
     }
 
     Console.WriteLine($"Part one has {singles} singles, {otherLengths} from simple matches and {remaining.Count} others");
