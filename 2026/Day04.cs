@@ -9,6 +9,8 @@ public static class DayFourProgram
 
   private static void SolvePartOne(string[] lines)
   {
+    Console.WriteLine($"We have {lines.Length} lines to analyse.");
+    
     var singles = 0;
     var remaining = new Queue<string>();
     
@@ -25,10 +27,13 @@ public static class DayFourProgram
         remaining.Enqueue(entry);
       }
     }
+    Console.WriteLine($"{singles} have a minimum path of length 1.");
 
+    // Removed: This doesn't promise to find the minimum, e.g. ??rvrv??rv
+    /*
     var worklist = remaining;
     remaining = new Queue<string>();
-    var otherLengths = 0;
+    var fromLongestFragment = 0;
     while (worklist.Any())
     {
       var entry = worklist.Dequeue();
@@ -59,18 +64,59 @@ public static class DayFourProgram
       }
       else
       {
-        otherLengths += minSize;
+        fromLongestFragment += minSize;
       }
     }
 
-    Console.WriteLine($"Part one has {singles} singles, {otherLengths} from simple matches and {remaining.Count} others");
-    Console.WriteLine(singles + otherLengths);
-    foreach (var entry in remaining.Take(5))
+    Console.WriteLine($"{fromLongestFragment} is obtained by using the longest fragment.");
+    */
+
+    var fromOtherLengths = 0;
+    while (remaining.Any())
     {
-      Console.WriteLine(entry);
+      fromOtherLengths += FindMinPatternLength(remaining.Dequeue());
     }
+    Console.WriteLine($"{fromOtherLengths} comes from patterns of 2 or more characters.");
+
+    Console.WriteLine($"My answer to part one is {singles + fromOtherLengths}");
   }
 
+  private static int FindMinPatternLength(string entry)
+  {
+    var letters = new HashSet<char>(entry);
+    letters.Remove('?');
+    var periodicityLowerBound = letters.Count;
+    var periodicityUpperBound = entry.Length;
+    for (var periodicity = periodicityLowerBound; periodicity <= periodicityUpperBound; periodicity++)
+    {
+      for (var offset = 0; offset < periodicity; offset++)
+      {
+        if (IsFeasiblePattern(entry, periodicity, offset))
+          return true;
+      }
+    }
+    throw new InvalidOperationException("This should be unreachable, because [periodicity = periodicityUpperBound; offset = 0] is always feasible");
+  }
+
+  // Returns true if a feasible pattern of the given length can be obtained by
+  // mapping the known characters of entry into that pattern, offsetting by offset.
+  private static bool IsFeasiblePattern(string entry, int offset, int patternLength)
+  {
+    char[] candidatePattern = '?'.Repeat(patternLength).ToArray();
+    for (var c = 0; c < entry.Length; c++)
+    {
+      if (entry[c] == '?')
+        continue;
+      var mappedPos = (c + offset) % patternLength;
+      if (candidatePattern[mappedPos] == '?')
+        candidatePattern[mappedPos] = entry[c];
+      else if (candidatePattern[mappedPos] != entry[c])
+        return false; // found a conflict
+    }
+    return true; // no conflicts found
+  }
+
+  /*
   private static bool IsValid(string candidate, string entry)
   {
     for (var offset = 0; offset < candidate.Length; offset++)
@@ -95,6 +141,7 @@ public static class DayFourProgram
     }
     return false;
   }
+  */
 
   private static void SolvePartTwo(string[] lines)
   {
