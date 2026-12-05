@@ -42,9 +42,9 @@ public static class DayFiveProgram
     Console.WriteLine(partTwo);
   }
 
-  private string Multiply(string x, int y) =>
+  private static string Multiply(string x, int y) =>
     (int.Parse(x) * y).ToString();
 
-  private string Divide(string x, int y) =>
+  private static string Divide(string x, int y) =>
     (int.Parse(x) / y).ToString();
 }
