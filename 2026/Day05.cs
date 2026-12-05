@@ -12,9 +12,9 @@ public static class DayFiveProgram
     var buttonActions = new Func<string, string>[9];
     
     // [2]
-    buttonActions[0] = x => x == '0' ? "2" : $"{x}2";
+    buttonActions[0] = x => x == "0" ? "2" : $"{x}2";
     // [9]
-    buttonActions[1] = x => x == '0' ? "9" : $"{x}9";
+    buttonActions[1] = x => x == "0" ? "9" : $"{x}9";
     // [*8]
     buttonActions[2] = x => Multiply(x, 8);
     // [*9]
