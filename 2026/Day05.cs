@@ -73,7 +73,7 @@ public static class DayFiveProgram
 
       foreach (var b in buttonActions)
       {
-        var next = b(prev);
+        var next = b(exploring);
         if (next.Length > 4)
           continue;
         if (found.Add(next))
