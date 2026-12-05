@@ -91,7 +91,7 @@ public static class DayFourProgram
     {
       for (var offset = 0; offset < periodicity; offset++)
       {
-        if (IsFeasiblePattern(entry, periodicity, offset))
+        if (IsFeasiblePattern(entry, offset, periodicity))
           return periodicity;
       }
     }
