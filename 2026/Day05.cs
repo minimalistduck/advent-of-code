@@ -48,8 +48,14 @@ public static class DayFiveProgram
     {
       allFound.UnionWith(found[i]);
     }
+
+    var partOne = 0L;
+    foreach (var f in allFound)
+    {
+      partOne += long.Parse(f);
+    }
     
-    Console.WriteLine(allFound.Count);
+    Console.WriteLine(partOne);
   }
 
   private static void SolvePartTwo(string[] lines)
