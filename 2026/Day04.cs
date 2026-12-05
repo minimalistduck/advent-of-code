@@ -5,7 +5,7 @@ public static class DayFourProgram
     var lines = File.ReadAllLines(args[1]).ToArray();
 
     Solve(lines);
-    Solve(string.Join(lines, ''));
+    Solve(string.Join(string.Empty, lines));
   }
 
   private static void Solve(params string[] lines)
