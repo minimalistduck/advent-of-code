@@ -28,7 +28,7 @@ public static class DayFiveProgram
     // [oct]
     buttonActions[7] = x => Convert.ToString(int.Parse(x), 8);
     // [bksp]
-    buttonActions[8] = x => x[..^1];
+    buttonActions[8] = x => x.Length == 1 ? "0" : x[..^1];
 
     var found = new HashSet<string>[4];
     found[0] = ["0"];
