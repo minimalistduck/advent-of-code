@@ -5,6 +5,7 @@ on:
 jobs:
   solve:
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - run: |
