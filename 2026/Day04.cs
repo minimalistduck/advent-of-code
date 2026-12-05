@@ -92,7 +92,7 @@ public static class DayFourProgram
       for (var offset = 0; offset < periodicity; offset++)
       {
         if (IsFeasiblePattern(entry, periodicity, offset))
-          return true;
+          return periodicity;
       }
     }
     throw new InvalidOperationException("This should be unreachable, because [periodicity = periodicityUpperBound; offset = 0] is always feasible");
