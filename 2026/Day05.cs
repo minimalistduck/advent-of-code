@@ -32,8 +32,24 @@ public static class DayFiveProgram
 
     var found = new HashSet<string>[4];
     found[0] = ["0"];
+    for (var i = 1; i < found.Length; i++)
+    {
+      found[i] = new();
+      foreach (var prev in found[i-1])
+      {
+        foreach (var b in buttonActions)
+        {
+          found[i].Add(b(prev));
+        }
+      }
+    }
+    var allFound = new HashSet<string>(found[0]);
+    for (int i = 1; i < found.Length; i++)
+    {
+      allFound.UnionWith(found[i]);
+    }
     
-    Console.WriteLine("");
+    Console.WriteLine(allFound.Count);
   }
 
   private static void SolvePartTwo(string[] lines)
