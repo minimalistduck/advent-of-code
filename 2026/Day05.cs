@@ -29,7 +29,7 @@ public static class DayFiveProgram
     SolvePartTwo(buttonActions);
   }
 
-  private static void SolvePartOne(Func<string, string[] buttonActions)
+  private static void SolvePartOne(Func<string, string>[] buttonActions)
   {
     var found = new HashSet<string>[4];
     found[0] = ["0"];
@@ -59,7 +59,7 @@ public static class DayFiveProgram
     Console.WriteLine(partOne);
   }
 
-  private static void SolvePartTwo(Func<string, string[] buttonActions)
+  private static void SolvePartTwo(Func<string, string>[] buttonActions)
   {
     var found = new HashSet<string>();
     var unexplored = new Queue<string>();
