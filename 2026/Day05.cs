@@ -29,10 +29,11 @@ public static class DayFiveProgram
     buttonActions[7] = x => Convert.ToString(int.Parse(x), 8);
     // [bksp]
     buttonActions[8] = x => x[..^1];
-    
-    var partOne = 0;
 
-    Console.WriteLine(partOne);
+    var found = new HashSet<string>[4];
+    found[0] = ["0"];
+    
+    Console.WriteLine("");
   }
 
   private static void SolvePartTwo(string[] lines)
