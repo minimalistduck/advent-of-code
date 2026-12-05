@@ -9,15 +9,27 @@ public static class DayFiveProgram
   {
     // input: [*9] [bksp] [1->9] [9] [0->6] [*8] [2] [/3] [oct]
 
+    var buttonActions = new Func<string, string>[9];
+    
     // [2]
+    buttonActions[0] = x => x == '0' ? "2" : $"{x}2";
     // [9]
+    buttonActions[1] = x => x == '0' ? "9" : $"{x}9";
     // [*8]
+    buttonActions[2] = x => Multiply(x, 8);
     // [*9]
+    buttonActions[3] = x => Multiply(x, 9);
     // [/3]
+    buttonActions[4] = x => Divide(x, 3);
     // [0->6]
+    buttonActions[5] = x => x.Replace('0', '6');
     // [1->9]
+    buttonActions[6] = x => x.Replace('1', '9');
     // [oct]
+    buttonActions[7] = x => Convert.ToString(int.Parse(x), 8);
     // [bksp]
+    buttonActions[8] = x => x[..^1];
+    
     var partOne = 0;
 
     Console.WriteLine(partOne);
@@ -29,4 +41,10 @@ public static class DayFiveProgram
 
     Console.WriteLine(partTwo);
   }
+
+  private string Multiply(string x, int y) =>
+    (int.Parse(x) * y).ToString();
+
+  private string Divide(string x, int y) =>
+    (int.Parse(x) / y).ToString();
 }
