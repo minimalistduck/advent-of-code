@@ -4,16 +4,18 @@ public static class DayFourProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
-    SolvePartOne(lines);
+    Solve(lines);
+    Solve(string.Join(lines, ''));
   }
 
-  private static void SolvePartOne(string[] lines)
+  private static void Solve(params string[] lines)
   {
     Console.WriteLine($"We have {lines.Length} lines to analyse.");
     
     var singles = 0;
     var remaining = new Queue<string>();
-    
+
+    // I don't think we need to treat singles as a special case
     foreach (var entry in lines)
     {
       var distinct = new HashSet<char>(entry);
@@ -28,48 +30,6 @@ public static class DayFourProgram
       }
     }
     Console.WriteLine($"{singles} have a minimum path of length 1.");
-
-    // Removed: This doesn't promise to find the minimum, e.g. ??rvrv??rv
-    /*
-    var worklist = remaining;
-    remaining = new Queue<string>();
-    var fromLongestFragment = 0;
-    while (worklist.Any())
-    {
-      var entry = worklist.Dequeue();
-      var parts = entry.Split('?', StringSplitOptions.RemoveEmptyEntries);
-      string longest = string.Empty;
-      foreach (var part in parts)
-      {
-        if (longest.Length < part.Length)
-        {
-          longest = part;
-        }
-      }
-      var minSize = int.MaxValue;
-      for (var len = longest.Length; len >= 2; len--)
-      {
-        for (var start = 0; start <= longest.Length - len; start++)
-        {
-          var candidate = longest.Substring(start, len);
-          if (IsValid(candidate, entry))
-          {
-            minSize = len;
-          }
-        }
-      }
-      if (minSize == int.MaxValue)
-      {
-        remaining.Enqueue(entry);
-      }
-      else
-      {
-        fromLongestFragment += minSize;
-      }
-    }
-
-    Console.WriteLine($"{fromLongestFragment} is obtained by using the longest fragment.");
-    */
 
     var fromOtherLengths = 0;
     while (remaining.Any())
@@ -114,39 +74,5 @@ public static class DayFourProgram
         return false; // found a conflict
     }
     return true; // no conflicts found
-  }
-
-  /*
-  private static bool IsValid(string candidate, string entry)
-  {
-    for (var offset = 0; offset < candidate.Length; offset++)
-    {
-      var matched = true;
-      for (var i = 0; i < entry.Length; i++)
-      {
-        if (entry[i] != '?')
-        {
-          var p = (i+offset) % candidate.Length;
-          var c = candidate[p];
-          if (entry[i] != c)
-          {
-            matched = false;
-          }
-        }
-      }
-      if (matched)
-      {
-        return true;
-      }
-    }
-    return false;
-  }
-  */
-
-  private static void SolvePartTwo(string[] lines)
-  {
-    var partTwo = 0;
-
-    Console.WriteLine(partTwo);
   }
 }
