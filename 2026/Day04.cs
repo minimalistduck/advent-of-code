@@ -102,7 +102,7 @@ public static class DayFourProgram
   // mapping the known characters of entry into that pattern, offsetting by offset.
   private static bool IsFeasiblePattern(string entry, int offset, int patternLength)
   {
-    char[] candidatePattern = '?'.Repeat(patternLength).ToArray();
+    char[] candidatePattern = Enumerable.Repeat('?', patternLength).ToArray();
     for (var c = 0; c < entry.Length; c++)
     {
       if (entry[c] == '?')
