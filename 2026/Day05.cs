@@ -2,11 +2,6 @@ public static class DayFiveProgram
 {
   public static void Main(string[] args)
   {
-    SolvePartOne();
-  }
-
-  private static void SolvePartOne()
-  {
     // input: [*9] [bksp] [1->9] [9] [0->6] [*8] [2] [/3] [oct]
 
     var buttonActions = new Func<string, string>[9];
@@ -30,6 +25,12 @@ public static class DayFiveProgram
     // [bksp]
     buttonActions[8] = x => x.Length == 1 ? "0" : x[..^1];
 
+    //SolvePartOne(buttonActions);
+    SolvePartTwo(buttonActions);
+  }
+
+  private static void SolvePartOne(Func<string, string[] buttonActions)
+  {
     var found = new HashSet<string>[4];
     found[0] = ["0"];
     for (var i = 1; i < found.Length; i++)
@@ -58,9 +59,33 @@ public static class DayFiveProgram
     Console.WriteLine(partOne);
   }
 
-  private static void SolvePartTwo(string[] lines)
+  private static void SolvePartTwo(Func<string, string[] buttonActions)
   {
-    var partTwo = 0;
+    var found = new HashSet<string>();
+    var unexplored = new Queue<string>();
+    found.Add("0");
+    unexplored.Enqueue("0");
+
+    while (unexplored.Any())
+    {
+      var exploring = unexplored.Dequeue();
+      found.Add(exploring);
+
+      foreach (var b in buttonActions)
+      {
+        var next = b(prev);
+        if (next.Length > 4)
+          continue;
+        if (found.Add(next))
+          unexplored.Enqueue(next);
+      }
+    }
+
+    var partTwo = 0L;
+    foreach (var f in found)
+    {
+      partTwo += long.Parse(f);
+    }
 
     Console.WriteLine(partTwo);
   }
