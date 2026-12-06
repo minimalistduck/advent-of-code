@@ -26,7 +26,7 @@ public static class DaySixProgram
       }
     }
 
-    Console.WriteLine($"There are {graph.OuterNodes.Count} edge or corner nodes");
+    Console.WriteLine($"There are {graph.OuterNodes.Count()} edge or corner nodes");
     
     //var partOne = 0;
 
