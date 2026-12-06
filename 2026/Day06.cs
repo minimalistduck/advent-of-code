@@ -26,7 +26,7 @@ public static class DaySixProgram
     var size = explored.Count;
     var currentWorklist = new Queue<string>(graph.OuterNodes);
     var nextWorklist = new Queue<string>();
-    for (var d = 1; d < size/2; d++)
+    while (currentWorklist.Count > 1)
     {
       while (currentWorklist.Any())
       {
