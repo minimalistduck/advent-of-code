@@ -21,7 +21,30 @@ public static class DaySixProgram
     }
 
     Console.WriteLine($"There are {graph.OuterNodes.Count()} edge or corner nodes");
-    
+
+    var explored = new HashSet<string>(graph.OuterNodes);
+    var size = explored.Count;
+    var currentWorklist = new Queue<string>(graph.OuterNodes);
+    var nextWorklist = new Queue<string>();
+    for (var d = 1; d < size/2; d++)
+    {
+      while (currentWorklist.Any())
+      {
+        var a = currentWorklist.Dequeue();
+        var reachable = graph.NodesAdjacentTo(a);
+        foreach (var b in reachable)
+        {
+          if (explored.Add(b))
+            nextWorklist.Enqueue(b);
+        }
+      }
+      currentWorklist = nextWorklist;
+      nextWorklist = new Queue<string>();
+    }
+    if (currentWorklist.Count != 1)
+      throw new InvalidOperationException($"Expected to have 1 node remaining, not {currentWorklist.Count}");
+
+    Console.WriteLine(currentWorklist.Dequeue());
     //var partOne = 0;
 
     //Console.WriteLine(partOne);
