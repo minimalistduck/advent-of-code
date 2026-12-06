@@ -13,12 +13,6 @@ public static class DaySixProgram
     foreach (var line in lines)
     {
       var split = line.Split("-");
-      graph.AddNode(split[0]);
-    }
-
-    foreach (var line in lines)
-    {
-      var split = line.Split("-");
       var tos = split[1].Split(",");
       foreach (var n in tos)
       {
@@ -44,15 +38,26 @@ public static class DaySixProgram
   {
     private readonly Dictionary<string, HashSet<string>> _adj = new();
 
-    public void AddNode(string nodeName)
-    {
-      _adj.Add(nodeName, new HashSet<string>());
-    }
+    //public void AddNode(string nodeName)
+    //{
+    //  _adj.Add(nodeName, new HashSet<string>());
+    //}
 
     public void AddEdge(string node, string otherNode)
     {
-      _adj[node].Add(otherNode);
-      _adj[otherNode].Add(node);
+      AddDirectedEdge(node, otherNode);
+      AddDirectedEdge(otherNode, node);
+    }
+
+    private void AddDirectedEdge(string a, string b)
+    {
+      HashSet<string> nodeAdj;
+      if (!_adj.TryGetValue(a, out nodeAdj))
+      {
+        nodeAdj = new HashSet<string>();
+        _adj[a] = nodeAdj;
+      }
+      nodeAdj.Add(b);
     }
 
     public IEnumerable<string> OuterNodes
