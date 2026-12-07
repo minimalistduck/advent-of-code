@@ -102,8 +102,15 @@ public static class DaySevenProgram
         worklist.Enqueue(curr);
       counter++;
       if (counter % 10_000 == 0)
+      {
         Console.WriteLine($"After {counter} tries, there were {worklist.Count} still unresolved");
-      if (counter > 10_000_000)
+        if (nodes[target].IsResolved)
+        {
+          var pos = nodes[target].TryResolve().Value;
+          Console.WriteLine($"But we do know that {target} is at {pos}");
+        }
+      }
+      if (counter > 100_000)
         throw new InvalidOperationException("Looks like we're not achieving resolution");
     }
     var shovelLocation = nodes[target].TryResolve().Value;
