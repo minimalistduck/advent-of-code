@@ -148,10 +148,12 @@ public static class DaySevenProgram
     Console.WriteLine(partTwo);
   }
 
-  private class Node(string Name)
+  private class Node(string name)
   {
-    private readonly List<Rule> _related;
+    private readonly List<Rule> _related = new();
 
+    public string Name => name;
+    
     public void AddRule(Rule rule)
     {
       _related.Add(rule);
@@ -168,38 +170,39 @@ public static class DaySevenProgram
     }
   }
 
-  // Rule relating the location of nodes
+  // Represents a rule that determines the location of a node,
+  // possibly in relation to other nodes
   private abstract class Rule
   {
     public abstract IEnumerable<Node> Nodes { get; }
   }
 
-  private class ExactLocationRule(Point Location) : Rule
+  private class ExactLocationRule(Point location) : Rule
   {
     public override IEnumerable<Node> Nodes => Enumerable.Empty<Node>();
   }
 
-  private class OffsetRule(Node FromNode, Node ToNode, Point Offset) : Rule
+  private class OffsetRule(Node fromNode, Node toNode, Point offset) : Rule
   {
     public override IEnumerable<Node> Nodes
     {
       get
       {
-        yield return FromNode;
-        yield return ToNode;
+        yield return fromNode;
+        yield return toNode;
       }
     }
   }
 
-  private class EquidistantRule(Node StartNode, Node MidNode, Node EndNode) : Rule
+  private class EquidistantRule(Node startNode, Node midNode, Node endNode) : Rule
   {
     public override IEnumerable<Node> Nodes
     {
       get
       {
-        yield return StartNode;
-        yield return MidNode;
-        yield return EndNode;
+        yield return startNode;
+        yield return midNode;
+        yield return endNode;
       }
     }
   }
