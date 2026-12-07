@@ -203,6 +203,8 @@ public static class DaySevenProgram
       }
       return _location;
     }
+
+    public bool IsResolved => _location.HasValue;
   }
 
   // Represents a rule that determines the location of a node,
@@ -234,25 +236,19 @@ public static class DaySevenProgram
 
     public override Point? TryResolve(Node nodeToLocate)
     {
-      if (nodeToLocate == toNode)
+      if (nodeToLocate == toNode && fromNode.IsResolved)
       {
-        var fromLocation = fromNode.TryResolve();
-        if (fromLocation.HasValue)
-        {
-          var result = fromLocation.Value;
-          result.Offset(offset);
-          return result;
-        }
+        var result = fromNode.TryResolve().Value;
+        result.Offset(offset);
+        return result;
       }
 
-      if (nodeToLocate == fromNode)
+      if (nodeToLocate == fromNode && toNode.IsResolved)
       {
         var toLocation = toNode.TryResolve();
-        if (toLocation.HasValue && nodeToLocate == fromNode)
-        {
-          return new Point(toLocation.Value.X - offset.X, toLocation.Value.Y - offset.Y);
-        }
+        return new Point(toLocation.Value.X - offset.X, toLocation.Value.Y - offset.Y);
       }
+      
       return null;
     }
   }
@@ -273,37 +269,36 @@ public static class DaySevenProgram
     {
       var otherNodes = new HashSet<Node>(Nodes);
       otherNodes.Remove(nodeToResolve);
-      var locations = new Dictionary<Node,Point>();
+      if (otherNodes.Any(n => !n.IsResolved))
+        return null;
 
+      var locations = new Dictionary<Node,Point>();
       foreach (var otherNode in otherNodes)
       {
-        var otherLocation = otherNode.TryResolve();
-        if (!otherLocation.HasValue)
-          return null;
-        locations.Add(otherNode, otherLocation.Value);
+        locations.Add(otherNode, otherNode.TryResolve().Value);
       }
 
       if (nodeToResolve == startNode)
       {
+        var start = locations[midNode];
         var deltaX = locations[endNode].X - locations[midNode].X;
         var deltaY = locations[endNode].Y - locations[midNode].Y;
-        var start = locations[midNode];
         return new Point(start.X - deltaX, start.Y - deltaY);
       }
       else if (nodeToResolve == midNode)
       {
+        var start = locations[midNode];
         var deltaX = (locations[endNode].X - locations[startNode].X) / 2;
         var deltaY = (locations[endNode].Y - locations[startNode].Y) / 2;
-        var start = locations[midNode];
         return new Point(start.X + deltaX, start.Y + deltaY);
       }
       else
       {
         if (nodeToResolve != endNode)
           throw new InvalidOperationException("Should not be possible - programmer error!");
+        var start = locations[midNode];
         var deltaX = locations[midNode].X - locations[startNode].X;
         var deltaY = locations[midNode].Y - locations[startNode].Y;
-        var start = locations[midNode];
         return new Point(start.X + deltaX, start.Y + deltaY);
       }
     }
