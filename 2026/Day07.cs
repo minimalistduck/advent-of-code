@@ -25,7 +25,7 @@ public static class DaySevenProgram
     }
 
     var dupInfo = string.Join(",",dupKeys);
-    Console.WriteLine("Duplicate info about {dupInfo}");
+    Console.WriteLine($"Duplicate info about {dupInfo}");
     Console.WriteLine(instr["SHOVEL"]);
     //var partOne = 0;
 
