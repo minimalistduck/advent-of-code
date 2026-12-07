@@ -287,7 +287,7 @@ public static class DaySevenProgram
       }
       else if (nodeToResolve == midNode)
       {
-        var start = locations[midNode];
+        var start = locations[startNode];
         var deltaX = (locations[endNode].X - locations[startNode].X) / 2;
         var deltaY = (locations[endNode].Y - locations[startNode].Y) / 2;
         return new Point(start.X + deltaX, start.Y + deltaY);
