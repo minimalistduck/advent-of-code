@@ -34,13 +34,18 @@ public static class DaySevenProgram
     {
       var currInstr = instr[worklist.Dequeue()];
       var instrParts = currInstr.Split(" ");
-      if (currInstr.StartsWith(" is between"))
+      if (instrParts[2] == "between")
       {
         var one = instrParts[3];
         var two = instrParts[5];
         Console.WriteLine($"Need info about {one} and {two}");
         worklist.Enqueue(one);
         worklist.Enqueue(two);
+      }
+      else if (instrParts[3] == "from")
+      {
+        Console.WriteLine($"Need info about {instrParts[4]}");
+        worklist.Enqueue(instrParts[4]);
       }
       else
       {
