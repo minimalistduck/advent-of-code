@@ -40,7 +40,6 @@ public static class DaySevenProgram
         Console.WriteLine($"No instructions for {currLocation}");
         continue;
       }
-      var currInstr = instr[];
       var instrParts = currInstr.Split(" ");
       if (instrParts[2] == "between")
       {
