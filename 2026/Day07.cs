@@ -91,8 +91,22 @@ public static class DaySevenProgram
 
     Console.WriteLine($"{reachable.Count - 1} nodes are reachable from SHOVEL");
 
-    worklist = new Queue<string>();
-    // TODO: continue here
+    worklist = new Queue<string>(reachable);
+    int counter = 0;
+    while (worklist.Any())
+    {
+      var curr = worklist.Dequeue();
+      var location = curr.TryResolve();
+      if (!location.HasValue)
+        worklist.Enqueue();
+      counter++;
+      if (counter % 1000 == 0)
+        Console.WriteLine($"Tried resolving {counter} times");
+      if (counter > 100_000)
+        throw new InvalidOperationException("Looks like we're not achieving resolution");
+    }
+    var shovelLocation = nodes["SHOVEL"].TryResolve().Value;
+    Console.WriteLine($"Shovel is at {shovelLocation}.");
     /*
     var breadcrumb = new Stack<string>();
     var reverseInfoNeeded = new Queue<string>();
