@@ -18,6 +18,8 @@ public static class DaySixProgram
     Console.WriteLine($"There are {graph.OuterNodes.Count()} edge or corner nodes");
 
     SolvePartOne(graph);
+
+    SolvePartTwo(graph);
   }
 
   private static void SolvePartOne(Graph graph)
