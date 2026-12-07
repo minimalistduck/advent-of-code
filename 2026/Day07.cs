@@ -96,9 +96,9 @@ public static class DaySevenProgram
     while (worklist.Any())
     {
       var curr = worklist.Dequeue();
-      var location = curr.TryResolve();
+      var location = nodes[curr].TryResolve();
       if (!location.HasValue)
-        worklist.Enqueue();
+        worklist.Enqueue(curr);
       counter++;
       if (counter % 1000 == 0)
         Console.WriteLine($"Tried resolving {counter} times");
