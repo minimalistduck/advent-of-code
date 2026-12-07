@@ -4,10 +4,11 @@ public static class DaySevenProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
-    SolvePartOne(lines);
+    Solve(lines, "SHOVEL");
+    Solve(lines, "X");
   }
 
-  private static void SolvePartOne(string[] lines)
+  private static void Solve(string[] lines, string target)
   {
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
@@ -74,8 +75,8 @@ public static class DaySevenProgram
     // a feeling we want to detect cycles
     var worklist = new Queue<string>();
     var reachable = new HashSet<string>();
-    worklist.Enqueue("SHOVEL");
-    reachable.Add("SHOVEL");
+    worklist.Enqueue(target);
+    reachable.Add(target);
     while (worklist.Any())
     {
       var currNodeName = worklist.Dequeue();
@@ -89,7 +90,7 @@ public static class DaySevenProgram
       }
     }
 
-    Console.WriteLine($"{reachable.Count - 1} nodes are reachable from SHOVEL");
+    Console.WriteLine($"{reachable.Count - 1} nodes are reachable from {target}");
 
     worklist = new Queue<string>(reachable);
     int counter = 0;
@@ -105,64 +106,8 @@ public static class DaySevenProgram
       if (counter > 100_000)
         throw new InvalidOperationException("Looks like we're not achieving resolution");
     }
-    var shovelLocation = nodes["SHOVEL"].TryResolve().Value;
-    Console.WriteLine($"Shovel is at {shovelLocation}.");
-    /*
-    var breadcrumb = new Stack<string>();
-    var reverseInfoNeeded = new Queue<string>();
-    worklist.Enqueue("SHOVEL");
-    while (worklist.Any())
-    {
-      var currLocation = worklist.Dequeue();
-      string currInstr;
-      if (!instr.TryGetValue(currLocation, out currInstr))
-      {
-        // Maybe this is listed in the values, not the keys?
-        reverseInfoNeeded.Enqueue(currLocation);
-        Console.WriteLine($"No instructions for {currLocation}");
-        continue;
-      }
-      var instrParts = currInstr.Split(" ");
-      if (instrParts[2] == "at")
-      {
-        breadcrumb.Push($"{currLocation} {currInstr}");
-      }
-      else if (instrParts[2] == "between")
-      {
-        breadcrumb.Push($"{currLocation} {currInstr}");
-        var one = instrParts[3];
-        var two = instrParts[5];
-        Console.WriteLine($"Need info about {one} and {two}");
-        worklist.Enqueue(one);
-        worklist.Enqueue(two);
-      }
-      else if (instrParts[3] == "from")
-      {
-        breadcrumb.Push($"{currLocation} {currInstr}");
-        Console.WriteLine($"Need info about {instrParts[4]}");
-        worklist.Enqueue(instrParts[4]);
-      }
-      else
-      {
-        throw new NotSupportedException(currInstr);
-      }
-    }
-
-    foreach (var crumb in breadcrumb)
-    {
-      Console.WriteLine(crumb);
-    }
-    */
-    //var partOne = 0;
-
-    //Console.WriteLine(partOne);
-  }
-
-  private static void SolvePartTwo(string[] lines)
-  {
-    var partTwo = 0;
-
-    Console.WriteLine(partTwo);
+    var shovelLocation = nodes[target].TryResolve().Value;
+    Console.WriteLine($"{target} is at {shovelLocation}.");
   }
 
   private class Node(string name)
