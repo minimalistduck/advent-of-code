@@ -180,7 +180,7 @@ public static class DaySevenProgram
       
       foreach (var rule in _related)
       {
-        var locationFromRule = rule.TryResolve();
+        var locationFromRule = rule.TryResolve(this);
         if (locationFromRule.HasValue)
         {
           _location = locationFromRule;
