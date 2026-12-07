@@ -28,7 +28,9 @@ public static class DaySevenProgram
     Console.WriteLine($"Duplicate info about {dupInfo}");
     //Console.WriteLine(instr["SHOVEL"]);
 
+    var breadcrumb = new Stack<string>();
     var worklist = new Queue<string>();
+    var reverseInfoNeeded = new Queue<string>();
     worklist.Enqueue("SHOVEL");
     while (worklist.Any())
     {
@@ -37,12 +39,18 @@ public static class DaySevenProgram
       if (!instr.TryGetValue(currLocation, out currInstr))
       {
         // Maybe this is listed in the values, not the keys?
+        reverseInfoNeeded.Enqueue(currLocation);
         Console.WriteLine($"No instructions for {currLocation}");
         continue;
       }
       var instrParts = currInstr.Split(" ");
-      if (instrParts[2] == "between")
+      if (instrParts[2] == "at")
       {
+        breadcrumb.Push($"{currLocation} {currInstr}");
+      }
+      else if (instrParts[2] == "between")
+      {
+        breadcrumb.Push($"{currLocation} {currInstr}");
         var one = instrParts[3];
         var two = instrParts[5];
         Console.WriteLine($"Need info about {one} and {two}");
@@ -51,6 +59,7 @@ public static class DaySevenProgram
       }
       else if (instrParts[3] == "from")
       {
+        breadcrumb.Push($"{currLocation} {currInstr}");
         Console.WriteLine($"Need info about {instrParts[4]}");
         worklist.Enqueue(instrParts[4]);
       }
@@ -58,6 +67,11 @@ public static class DaySevenProgram
       {
         throw new NotSupportedException(currInstr);
       }
+    }
+
+    foreach (var crumb in breadcrumb)
+    {
+      Console.WriteLine(crumb);
     }
     //var partOne = 0;
 
