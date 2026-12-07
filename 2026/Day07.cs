@@ -90,6 +90,9 @@ public static class DaySevenProgram
     }
 
     Console.WriteLine($"{reachable.Count - 1} nodes are reachable from SHOVEL");
+
+    worklist = new Queue<string>();
+    // TODO: continue here
     /*
     var breadcrumb = new Stack<string>();
     var reverseInfoNeeded = new Queue<string>();
@@ -151,6 +154,7 @@ public static class DaySevenProgram
   private class Node(string name)
   {
     private readonly List<Rule> _related = new();
+    private Point? _location = null;
 
     public string Name => name;
     
@@ -168,6 +172,23 @@ public static class DaySevenProgram
         return result;
       }
     }
+
+    public Point? TryResolve()
+    {
+      if (_location.HasValue)
+        return _location;
+      
+      foreach (var rule in _related)
+      {
+        var locationFromRule = rule.TryResolve();
+        if (locationFromRule.HasValue)
+        {
+          _location = locationFromRule;
+          break;
+        }
+      }
+      return _location;
+    }
   }
 
   // Represents a rule that determines the location of a node,
@@ -175,11 +196,15 @@ public static class DaySevenProgram
   private abstract class Rule
   {
     public abstract IEnumerable<Node> Nodes { get; }
+
+    // It's important that the implementations don't call TryResolve on nodeToLocate!
+    public abstract Point? TryResolve(Node nodeToLocate);
   }
 
   private class ExactLocationRule(Point location) : Rule
   {
     public override IEnumerable<Node> Nodes => Enumerable.Empty<Node>();
+    public override Point? TryResolve(Node nodeToLocate) => return location;
   }
 
   private class OffsetRule(Node fromNode, Node toNode, Point offset) : Rule
@@ -192,6 +217,28 @@ public static class DaySevenProgram
         yield return toNode;
       }
     }
+
+    public override Point? TryResolve(Node nodeToLocate)
+    {
+      if (nodeToLocate == toNode)
+      {
+        var fromLocation = fromNode.TryResolve();
+        if (fromLocation.HasValue)
+        {
+          return fromLocation.Value.Offset(offset);
+        }
+      }
+
+      if (nodeToLocate == fromNode)
+      {
+        var toLocation = toNode.TryResolve();
+        if (toLocation.HasValue && nodeToLocate == fromNode)
+        {
+          return new Point(toLocation.Value.X - offset.X, toLocation.Value.Y - offset.Y);
+        }
+      }
+      return null;
+    }
   }
 
   private class EquidistantRule(Node startNode, Node midNode, Node endNode) : Rule
@@ -203,6 +250,42 @@ public static class DaySevenProgram
         yield return startNode;
         yield return midNode;
         yield return endNode;
+      }
+    }
+
+    public override Point? TryResolve(Node nodeToResolve)
+    {
+      var otherNodes = new HashSet<Node>(Nodes);
+      otherNodes.Remove(nodeToResolve);
+      var locations = new Dictionary<Node,Point>();
+
+      foreach (var otherNode in otherNodes)
+      {
+        var otherLocation = otherNode.TryResolve();
+        if (!otherLocation.HasValue)
+          return null;
+        locations.Add(otherNode, otherLocation.Value);
+      }
+
+      if (nodeToResolve == startNode)
+      {
+        var deltaX = locations[endNode].X - locations[midNode].X;
+        var deltaY = locations[endNode].Y - locations[midNode].Y;
+        return new Point(midNode.X - deltaX, midNode.Y - deltaY);
+      }
+      else if (nodeToResolve == midNode)
+      {
+        var deltaX = (locations[endNode].X - locations[startNode].X) / 2;
+        var deltaY = (locations[endNode].Y - locations[startNode].Y) / 2;
+        return new Point(midNode.X + deltaX, midNode.Y + deltaY);
+      }
+      else
+      {
+        if (nodeToResolve != endNode)
+          throw new InvalidOperationException("Should not be possible - programmer error!");
+        var deltaX = locations[midNode].X - locations[startNode].X;
+        var deltaY = locations[midNode].Y - locations[startNode].Y;
+        return new Point(midNode.X + deltaX, midNode.Y + deltaY);
       }
     }
   }
