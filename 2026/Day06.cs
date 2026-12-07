@@ -95,5 +95,28 @@ public static class DaySixProgram
     {
       return _adj[nodeName];
     }
+
+    public IEnumerable<string> Corners
+    {
+      get
+      {
+        var cornersInAnyOrder = _adj.Where(kvp => kvp.Value.Count == 2)
+          .Select(kvp => kvp.Key).ToArray();
+        var explored = new HashSet<string>();
+        var curr = result[0];
+        do
+        {
+          do
+          {
+            explored.Add(curr);
+            var adjacentEdgeNodes = new HashSet<string>(_adj[curr].Where(n => _adj[n].Count < 4));
+            adjacentEdgeNodes.RemoveAll(explored);
+            curr = adjacentEdgeNodes.First();
+          } while (_adj[curr].Count > 2);
+          yield return curr;
+        } while (curr != result[0]);
+      }
+    }
+
   }
 }
