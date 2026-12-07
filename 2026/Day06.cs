@@ -4,11 +4,6 @@ public static class DaySixProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
-    SolvePartOne(lines);
-  }
-
-  private static void SolvePartOne(string[] lines)
-  {
     var graph = new Graph();
     foreach (var line in lines)
     {
@@ -19,9 +14,14 @@ public static class DaySixProgram
         graph.AddEdge(split[0], n);
       }
     }
-
+  
     Console.WriteLine($"There are {graph.OuterNodes.Count()} edge or corner nodes");
 
+    SolvePartOne(graph);
+  }
+
+  private static void SolvePartOne(Graph graph)
+  {
     var explored = new HashSet<string>(graph.OuterNodes);
     var size = explored.Count;
     var currentWorklist = new Queue<string>(graph.OuterNodes);
@@ -50,8 +50,19 @@ public static class DaySixProgram
     //Console.WriteLine(partOne);
   }
 
-  private static void SolvePartTwo(string[] lines)
+  private static void SolvePartTwo(Graph graph)
   {
+    var corners = graph.Corners;
+
+    foreach (var keyNode in new string[] { "1","2","3" })
+    {
+      foreach (var cornerNode in corners)
+      {
+        var d = graph.ShortestDistance(cornerNode, keyNode);
+        Console.WriteLine($"Shortest distance from corner {cornerNode} to {keyNode} is {d}");
+      }
+    }
+    // I hope the above gives enough information to work out the solution
     var partTwo = 0;
 
     Console.WriteLine(partTwo);
