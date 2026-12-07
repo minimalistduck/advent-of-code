@@ -4,12 +4,6 @@ public static class DaySevenProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
-    Solve(lines, "SHOVEL");
-    Solve(lines, "X");
-  }
-
-  private static void Solve(string[] lines, string target)
-  {
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
     {
@@ -71,6 +65,12 @@ public static class DaySevenProgram
       }
     }
 
+    Solve(nodes, "SHOVEL");
+    Solve(nodes, "X");
+  }
+
+  private static void Solve(Dictionary<string, Node> nodes, string target)
+  {
     // I think there is a simple-ish recursive implementation, but I have
     // a feeling we want to detect cycles
     var worklist = new Queue<string>();
