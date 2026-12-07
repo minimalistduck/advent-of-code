@@ -29,7 +29,7 @@ public static class DaySevenProgram
       }
       else if (split[2] == "between")
       {
-        var one = instrParts[3];
+        var one = split[3];
         Node nodeOne;
         if (!nodes.TryGetValue(one, out nodeOne))
         {
@@ -37,7 +37,7 @@ public static class DaySevenProgram
           nodes.Add(one, nodeOne);
         }
         
-        var two = instrParts[5];
+        var two = split[5];
         Node nodeTwo;
         if (!nodes.TryGetValue(two, out nodeTwo))
         {
@@ -58,7 +58,7 @@ public static class DaySevenProgram
         if (!nodes.TryGetValue(split[4], out fromNode))
         {
           fromNode = new Node(split[4]);
-          nodes.Add(fromNode);
+          nodes.Add(split[4], fromNode);
         }
         var rule = new OffsetRule(fromNode, node, offset);
         node.AddRule(rule);
@@ -66,7 +66,7 @@ public static class DaySevenProgram
       }
       else
       {
-        throw new NotSupportedException(currInstr);
+        throw new NotSupportedException(line);
       }
     }
 
