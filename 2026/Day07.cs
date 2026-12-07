@@ -225,7 +225,9 @@ public static class DaySevenProgram
         var fromLocation = fromNode.TryResolve();
         if (fromLocation.HasValue)
         {
-          return fromLocation.Value.Offset(offset);
+          var result = fromLocation.Value;
+          result.Offset(offset);
+          return result;
         }
       }
 
