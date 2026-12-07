@@ -157,7 +157,7 @@ public static class DaySevenProgram
       _related.Add(rule);
     }
 
-    public abstract IEnumerable<Node> Neighbours
+    public IEnumerable<Node> Neighbours
     {
       get
       {
