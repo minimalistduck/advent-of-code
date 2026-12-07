@@ -84,4 +84,31 @@ public static class DaySevenProgram
 
     Console.WriteLine(partTwo);
   }
+
+  private class Node(string Name)
+  {
+    private readonly List<Rule> _related;
+
+    public void AddRule(Rule rule)
+    {
+      _related.Add(rule);
+    }
+  }
+
+  // Rule relating the location of nodes
+  private abstract class Rule
+  {
+  }
+
+  private class ExactLocationRule : Rule
+  {
+  }
+
+  private class OffsetRule : Rule
+  {
+  }
+
+  private class EquidistantRule : Rule
+  {
+  }
 }
