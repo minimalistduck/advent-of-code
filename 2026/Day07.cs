@@ -60,7 +60,7 @@ public static class DaySevenProgram
           fromNode = new Node(split[4]);
           nodes.Add(fromNode);
         }
-        var rule = new OffsetRule(fromNode, node, offset)
+        var rule = new OffsetRule(fromNode, node, offset);
         node.AddRule(rule);
         fromNode.AddRule(rule);
       }
