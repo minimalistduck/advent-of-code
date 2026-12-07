@@ -26,7 +26,27 @@ public static class DaySevenProgram
 
     var dupInfo = string.Join(",",dupKeys);
     Console.WriteLine($"Duplicate info about {dupInfo}");
-    Console.WriteLine(instr["SHOVEL"]);
+    //Console.WriteLine(instr["SHOVEL"]);
+
+    var worklist = new Queue<string>();
+    worklist.Enqueue("SHOVEL");
+    while (worklist.Any())
+    {
+      var currInstr = instr[worklist.Dequeue()];
+      var instrParts = currInstr.Split(" ");
+      if (currInstr.StartsWith(" is between"))
+      {
+        var one = instrParts[3];
+        var two = instrParts[5];
+        Console.WriteLine($"Need info about {one} and {two}");
+        worklist.Enqueue(one);
+        worklist.Enqueue(two);
+      }
+      else
+      {
+        throw new NotSupportedException(currInstr);
+      }
+    }
     //var partOne = 0;
 
     //Console.WriteLine(partOne);
