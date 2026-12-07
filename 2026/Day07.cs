@@ -204,7 +204,7 @@ public static class DaySevenProgram
   private class ExactLocationRule(Point location) : Rule
   {
     public override IEnumerable<Node> Nodes => Enumerable.Empty<Node>();
-    public override Point? TryResolve(Node nodeToLocate) => return location;
+    public override Point? TryResolve(Node nodeToLocate) => location;
   }
 
   private class OffsetRule(Node fromNode, Node toNode, Point offset) : Rule
