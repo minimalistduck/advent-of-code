@@ -32,7 +32,15 @@ public static class DaySevenProgram
     worklist.Enqueue("SHOVEL");
     while (worklist.Any())
     {
-      var currInstr = instr[worklist.Dequeue()];
+      var currLocation = worklist.Dequeue();
+      string currInstr;
+      if (!instr.TryGetValue(currLocation, out currInstr))
+      {
+        // Maybe this is listed in the values, not the keys?
+        Console.WriteLine($"No instructions for {currLocation}");
+        continue;
+      }
+      var currInstr = instr[];
       var instrParts = currInstr.Split(" ");
       if (instrParts[2] == "between")
       {
