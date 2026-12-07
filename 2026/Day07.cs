@@ -273,13 +273,15 @@ public static class DaySevenProgram
       {
         var deltaX = locations[endNode].X - locations[midNode].X;
         var deltaY = locations[endNode].Y - locations[midNode].Y;
-        return new Point(midNode.X - deltaX, midNode.Y - deltaY);
+        var start = locations[midNode];
+        return new Point(start.X - deltaX, start.Y - deltaY);
       }
       else if (nodeToResolve == midNode)
       {
         var deltaX = (locations[endNode].X - locations[startNode].X) / 2;
         var deltaY = (locations[endNode].Y - locations[startNode].Y) / 2;
-        return new Point(midNode.X + deltaX, midNode.Y + deltaY);
+        var start = locations[midNode];
+        return new Point(start.X + deltaX, start.Y + deltaY);
       }
       else
       {
@@ -287,7 +289,8 @@ public static class DaySevenProgram
           throw new InvalidOperationException("Should not be possible - programmer error!");
         var deltaX = locations[midNode].X - locations[startNode].X;
         var deltaY = locations[midNode].Y - locations[startNode].Y;
-        return new Point(midNode.X + deltaX, midNode.Y + deltaY);
+        var start = locations[midNode];
+        return new Point(start.X + deltaX, start.Y + deltaY);
       }
     }
   }
