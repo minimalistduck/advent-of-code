@@ -9,27 +9,89 @@ public static class DaySevenProgram
 
   private static void SolvePartOne(string[] lines)
   {
-    Dictionary<string,string> instr = new();
-    List<string> dupKeys = new();
+    Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
     {
       var split = line.Split(" ");
-      if (instr.ContainsKey(split[0]))
+      var nodeName = split[0];
+
+      Node node;
+      if (!nodes.TryGetValue(nodeName, out node))
       {
-        dupKeys.Add(split[0]);
+        node = new Node(nodeName);
+        nodes.Add(nodeName, node);
+      }
+      if (split[2] == "at")
+      {
+        var coords = split[3].Split(",");
+        var location = new Point(int.Parse(coords[0]), int.Parse(coords[1]));
+        node.AddRule(new ExactLocationRule(location));
+      }
+      else if (split[2] == "between")
+      {
+        var one = instrParts[3];
+        Node nodeOne;
+        if (!nodes.TryGetValue(one, out nodeOne))
+        {
+          nodeOne = new Node(one);
+          nodes.Add(one, nodeOne);
+        }
+        
+        var two = instrParts[5];
+        Node nodeTwo;
+        if (!nodes.TryGetValue(two, out nodeTwo))
+        {
+          nodeTwo = new Node(two);
+          nodes.Add(two, nodeTwo);
+        }
+
+        var rule = new EquidistantRule(nodeOne, node, nodeTwo);
+        node.AddRule(rule);
+        nodeOne.AddRule(rule);
+        nodeTwo.AddRule(rule);
+      }
+      else if (split[3] == "from")
+      {
+        var coords = split[2].Split(",");
+        var offset = new Point(int.Parse(coords[0]), int.Parse(coords[1]));
+        Node fromNode;
+        if (!nodes.TryGetValue(split[4], out fromNode))
+        {
+          fromNode = new Node(split[4]);
+          nodes.Add(fromNode);
+        }
+        var rule = new OffsetRule(fromNode, node, offset)
+        node.AddRule(rule);
+        fromNode.AddRule(rule);
       }
       else
       {
-        instr.Add(split[0], line.Replace(split[0],""));
+        throw new NotSupportedException(currInstr);
       }
     }
 
-    var dupInfo = string.Join(",",dupKeys);
-    Console.WriteLine($"Duplicate info about {dupInfo}");
-    //Console.WriteLine(instr["SHOVEL"]);
-
-    var breadcrumb = new Stack<string>();
+    // I think there is a simple-ish recursive implementation, but I have
+    // a feeling we want to detect cycles
     var worklist = new Queue<string>();
+    var reachable = new HashSet<string>();
+    worklist.Enqueue("SHOVEL");
+    reachable.Add("SHOVEL");
+    while (worklist.Any())
+    {
+      var currNodeName = worklist.Dequeue();
+      foreach (var neighbour in nodes[currNodeName].Neighbours)
+      {
+        var isNew = reachable.Add(neighbour.Name);
+        if (isNew)
+        {
+          worklist.Enqueue(neighbour.Name);
+        }
+      }
+    }
+
+    Console.WriteLine($"{reachable.Count - 1} nodes are reachable from SHOVEL");
+    /*
+    var breadcrumb = new Stack<string>();
     var reverseInfoNeeded = new Queue<string>();
     worklist.Enqueue("SHOVEL");
     while (worklist.Any())
@@ -73,6 +135,7 @@ public static class DaySevenProgram
     {
       Console.WriteLine(crumb);
     }
+    */
     //var partOne = 0;
 
     //Console.WriteLine(partOne);
@@ -93,22 +156,51 @@ public static class DaySevenProgram
     {
       _related.Add(rule);
     }
+
+    public abstract IEnumerable<Node> Neighbours
+    {
+      get
+      {
+        var result = new HashSet<Node>(_related.SelectMany(r => r.Nodes));
+        result.Remove(this);
+        return result;
+      }
+    }
   }
 
   // Rule relating the location of nodes
   private abstract class Rule
   {
+    public abstract IEnumerable<Node> Nodes { get; }
   }
 
-  private class ExactLocationRule : Rule
+  private class ExactLocationRule(Point Location) : Rule
   {
+    public override IEnumerable<Node> Nodes => Enumerable.Empty<Node>();
   }
 
-  private class OffsetRule : Rule
+  private class OffsetRule(Node FromNode, Node ToNode, Point Offset) : Rule
   {
+    public override IEnumerable<Node> Nodes
+    {
+      get
+      {
+        yield return FromNode;
+        yield return ToNode;
+      }
+    }
   }
 
-  private class EquidistantRule : Rule
+  private class EquidistantRule(Node StartNode, Node MidNode, Node EndNode) : Rule
   {
+    public override IEnumerable<Node> Nodes
+    {
+      get
+      {
+        yield return StartNode;
+        yield return MidNode;
+        yield return EndNode;
+      }
+    }
   }
 }
