@@ -8,6 +8,7 @@ public static class DayEightProgram
     SolvePartOne("abcde", 60, 8, true);
 
     SolvePartOne("gsvckrtf", 1476, 16, false);
+    SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
 
   private static void SolvePartOne(string seed, int start, int length, bool log)
@@ -29,10 +30,23 @@ public static class DayEightProgram
     Console.WriteLine(partOne);
   }
 
-  private static void SolvePartTwo(string[] lines)
+  private static void SolvePartTwo(string seed, long start, int length)
   {
-    var partTwo = 0;
+    var stepStart = 1L;
+    var n = 1L;
+    var steps = new List<Step>();
+    do {
+      steps.Add(new Step(stepStart, n));
+      stepStart += n;
+      n++;
+    } while (stepStart < requiredLength);
 
-    Console.WriteLine(partTwo);
+    var result = new char[length];
+    for (var i = 0; i < result.Length; i++)
+    {
+      var k = (long)i + start;
+      result[i] = ResolveChar(seed.ToCharArray(), steps, k);
+    }
+    Console.WriteLine(new string(result));    
   }
 }
