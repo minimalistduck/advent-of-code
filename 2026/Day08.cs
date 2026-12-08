@@ -61,34 +61,36 @@ public static class DayEightProgram
     }
     for (long step = stepNum; step > 3L; step--)
     {
-      do {
-        long[] indexesPrevStep = new long[length];
-        long[] prevStepNumForIndex = new long[length];
-        for (var i = 0; i < indexes.Length; i++)
+      long[] indexesPrevStep = new long[length];
+      long[] prevStepNumForIndex = new long[length];
+      for (var i = 0; i < indexes.Length; i++)
+      {
+        if (stepNumForIndex[i] == step)
         {
-          if (stepNumForIndex[i] == step)
+          // distance between indexes[i] and indexesPrevStep[i] increases by 2 with each i
+          long offset = length - (i*2) - 1;
+          indexesPrevStep[i] = indexes[i] - step + offset;
+          var prevStepNum = step;
+          var lengthAtPrevStepNum = lengthAtStep;
+          while (indexesPrevStep[i] - seed.Length < lengthAtPrevStepNum - prevStepNum)
           {
-            // distance between indexes[i] and indexesPrevStep[i] increases by 2 with each i
-            long offset = length - (i*2) - 1;
-            indexesPrevStep[i] = indexes[i] - step + offset;
-            var prevStepNum = step;
-            var lengthAtPrevStepNum = lengthAtStep;
-            while (indexesPrevStep[i] - seed.Length < lengthAtPrevStepNum - prevStepNum)
-            {
-              lengthAtPrevStepNum -= prevStepNum;
-              prevStepNum--;
-            }
-            prevStepNumForIndex[i] = prevStepNum;
+            lengthAtPrevStepNum -= prevStepNum;
+            prevStepNum--;
           }
-          else
+          if (prevStepNum == step)
           {
-            indexesPrevStep[i] = indexes[i];
-            prevStepNumForIndex[i] = stepNumForIndex[i];
+            throw new InvalidOperationException("Should always be referring to an index that existed in a lower step");
           }
+          prevStepNumForIndex[i] = prevStepNum;
         }
-        indexes = indexesPrevStep;
-        stepNumForIndex = prevStepNumForIndex;
-      } while (stepNumForIndex.Any(sn => sn == step));
+        else
+        {
+          indexesPrevStep[i] = indexes[i];
+          prevStepNumForIndex[i] = stepNumForIndex[i];
+        }
+      }
+      indexes = indexesPrevStep;
+      stepNumForIndex = prevStepNumForIndex;
       
       var report = new StringBuilder();
       report.AppendFormat("At step {0} mapped to indexes: ", step);
