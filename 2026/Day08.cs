@@ -7,7 +7,7 @@ public static class DayEightProgram
     Console.WriteLine("EXAMPLE:");
     //SolvePartOne("abcde", 60, 8, true);
     
-    AnalysePartOne("abcde", 60L, 8);
+    AnalyseExample("abcde", 60L, 8);
 
     Console.WriteLine("PART ONE:");
     AnalysePartTwo("gsvckrtf", 1476L, 16);
@@ -37,7 +37,7 @@ public static class DayEightProgram
     Console.WriteLine(partOne);
   }
 
-  private static void AnalysePartOne(string seed, long start, int length)
+  private static void AnalyseExample(string seed, long start, int length)
   {
     long requiredLength = start + (long)length - 1L - seed.Length;
 
