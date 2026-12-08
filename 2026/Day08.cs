@@ -74,14 +74,18 @@ public static class DayEightProgram
       var relevantStep = steps.Where(st => st.ContainsIndex(j));
       j = relevantStep.Map(j);
     }
+    throw new NotImplementedException();
     // TODO: use j as an offset into seed
   }
   
   private class Step(long start, long length)
   {
+    public bool ContainsIndex(long index) => throw new NotImplementedException();
+    
     // Returns a smaller position that contains the same character
     public long Map(long position)
     {
+      throw new NotImplementedException();
       // TODO
     }   
   }}
