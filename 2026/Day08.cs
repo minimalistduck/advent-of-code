@@ -88,7 +88,7 @@ public static class DayEightProgram
         }
         indexes = indexesPrevStep;
         stepNumForIndex = prevStepNumForIndex;
-      } while (indexes.Any(ips => ips == step));
+      } while (stepNumForIndex.Any(sn => sn == step));
       
       var report = new StringBuilder();
       report.AppendFormat("At step {0} mapped to indexes: ", step);
