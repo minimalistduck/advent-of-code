@@ -52,8 +52,6 @@ public static class DayEightProgram
     Console.WriteLine($"Password becomes available at step {stepNum}");
 
     long[] indexes = Enumerable.Range(0, length).Select(i => start + (long)i).ToArray();
-    //if (start - seed.Length < lengthAtStep - stepNum)
-      throw new NotSupport
     long[] stepNumForIndex = new long[length];
     for (int i = 0; i < stepNumForIndex.Length; i++)
     {
