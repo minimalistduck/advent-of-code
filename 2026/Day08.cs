@@ -52,15 +52,42 @@ public static class DayEightProgram
     Console.WriteLine($"Password becomes available at step {stepNum}");
 
     long[] indexes = Enumerable.Range(0, length).Select(i => start + (long)i).ToArray();
+    //if (start - seed.Length < lengthAtStep - stepNum)
+      throw new NotSupport
+    long[] stepNumForIndex = new long[length];
+    for (int i = 0; i < stepNumForIndex.Length; i++)
+    {
+      stepNumForIndex[i] = indexes[i] - seed.Length < lengthAtStep - stepNum ?
+        stepNum - 1L :
+        stepNum;
+    }
     for (long step = stepNum; step > 3L; step--)
     {
       long[] indexesPrevStep = new long[length];
+      long[] prevStepNumForIndex = new long[length];
       for (var i = 0; i < indexes.Length; i++)
       {
-        long offset = length - i - 1;
-        indexesPrevStep[i] = indexes[i] - step + offset;
+        if (stepNumForIndex[i] == step)
+        {
+          long offset = length - i - 1;
+          indexesPrevStep[i] = indexes[i] - step + offset;
+          var prevStepNum = step;
+          var lengthAtPrevStepNum = lengthAtStep;
+          while (indexesPrevStep[i] - seed.Length < lengthAtPrevStepNum - prevStepNum)
+          {
+            lengthAtPrevStepNum -= prevStepNum;
+            prevStepNum--;
+          }
+          prevStepNumForIndex[i] = prevStepNum;
+        }
+        else
+        {
+          prevStepNumForIndex[i] = stepNumForIndex[i];
+        }
       }
       indexes = indexesPrevStep;
+      stepNumForIndex = prevStepNumForIndex;
+      lengthAtStep -= stepNum;
     }
     var indexDump = string.Join(",", indexes);
     Console.WriteLine($"When we're almost there, the characters from the password are at indexes {indexDump}");
