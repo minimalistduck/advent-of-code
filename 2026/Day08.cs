@@ -25,7 +25,7 @@ while(current.Length < requiredLength) {
   n++;
 }
 
-var partOne=current.ToString().Substring(start, length);
+var partOne=current.ToString().Substring(start-1, length);
 Console.WriteLine(partOne);
   }
 
