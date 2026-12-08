@@ -8,7 +8,8 @@ public static class DayEightProgram
     //SolvePartOne("abcde", 60, 8, true);
 
     //SolvePartOne("gsvckrtf", 1476, 16, false);
-    SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
+    AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
+    //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
 
   private static void SolvePartOne(string seed, int start, int length, bool log)
@@ -30,6 +31,21 @@ public static class DayEightProgram
     Console.WriteLine(partOne);
   }
 
+  private static void AnalysePartTwo(string seed, long start, int length)
+  {
+    long requiredLength = start + (long)length - 1L - seed.Length;
+
+    long stepNum = 1;
+    long lengthAtStep = 1;
+    while (lengthAtStep < requiredLength)
+    {
+      stepNum++;
+      lengthAtStep += stepNum;
+    }
+
+    Console.WriteLine($"Password becomes available at step {stepNum}");
+  }
+  
   private static void SolvePartTwo(string seed, long start, int length)
   {
     var stepStart = 1L;
