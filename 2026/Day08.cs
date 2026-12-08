@@ -48,6 +48,8 @@ public static class DayEightProgram
   
   private static void SolvePartTwo(string seed, long start, int length)
   {
+    long requiredLength = start + (long)length - 1L - seed.Length;
+
     var stepStart = 1L;
     var n = 1L;
     var steps = new List<Step>();
@@ -71,7 +73,7 @@ public static class DayEightProgram
     var j = k;
     while (j >= 1)
     {
-      var relevantStep = steps.Where(st => st.ContainsIndex(j));
+      var relevantStep = steps.Single(st => st.ContainsIndex(j));
       j = relevantStep.Map(j);
     }
     throw new NotImplementedException();
