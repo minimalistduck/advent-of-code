@@ -80,6 +80,7 @@ public static class DayEightProgram
         }
         else
         {
+          indexesPrevStep[i] = indexes[i];
           prevStepNumForIndex[i] = stepNumForIndex[i];
         }
       }
