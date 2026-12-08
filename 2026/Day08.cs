@@ -5,6 +5,7 @@ public static class DayEightProgram
   public static void Main(string[] args)
   {
     //var lines = File.ReadAllLines(args[1]).ToArray();
+    SolvePartOne("abcde", 68, 8);
 
     SolvePartOne("gsvckrtf", 1476, 16);
   }
