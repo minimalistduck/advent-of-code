@@ -7,7 +7,7 @@ public static class DayEightProgram
     Console.WriteLine("EXAMPLE:");
     //SolvePartOne("abcde", 60, 8, true);
     
-    AnalysePartTwo("abcde", 60L, 8);
+    AnalysePartOne("abcde", 60L, 8);
 
     Console.WriteLine("PART ONE:");
     AnalysePartTwo("gsvckrtf", 1476L, 16);
@@ -35,6 +35,68 @@ public static class DayEightProgram
     
     var partOne=current.ToString().Substring(start-1, length);
     Console.WriteLine(partOne);
+  }
+
+  private static void AnalysePartOne(string seed, long start, int length)
+  {
+    long requiredLength = start + (long)length - 1L - seed.Length;
+
+    long stepNum = 1;
+    long lengthAtStep = 1;
+    while (lengthAtStep < requiredLength)
+    {
+      stepNum++;
+      lengthAtStep += stepNum;
+    }
+
+    Console.WriteLine($"Password becomes available at step {stepNum}");
+
+    long[] indexes = Enumerable.Range(0, length).Select(i => start + (long)i).ToArray();
+    long[] stepNumForIndex = new long[length];
+    for (int i = 0; i < stepNumForIndex.Length; i++)
+    {
+      stepNumForIndex[i] = indexes[i] - seed.Length < lengthAtStep - stepNum ?
+        stepNum - 1L :
+        stepNum;
+    }
+    for (long step = stepNum; step > 3L; step--)
+    {
+      long[] indexesPrevStep = new long[length];
+      long[] prevStepNumForIndex = new long[length];
+      for (var i = 0; i < indexes.Length; i++)
+      {
+        if (stepNumForIndex[i] == step)
+        {
+          long offset = length - i - 1;
+          indexesPrevStep[i] = indexes[i] - step + offset;
+          var prevStepNum = step;
+          var lengthAtPrevStepNum = lengthAtStep;
+          while (indexesPrevStep[i] - seed.Length < lengthAtPrevStepNum - prevStepNum)
+          {
+            lengthAtPrevStepNum -= prevStepNum;
+            prevStepNum--;
+          }
+          prevStepNumForIndex[i] = prevStepNum;
+        }
+        else
+        {
+          indexesPrevStep[i] = indexes[i];
+          prevStepNumForIndex[i] = stepNumForIndex[i];
+        }
+      }
+      
+      var report = new StringBuilder();
+      report.AppendFormat("At step {0} mapped to indexes: ", stepNum);
+      for (int i = 0; i < indexesPrevStep.Length; i++)
+        report.AppendFormat("{0} (step {1}), ", indexesPrevStep[i], prevStepNumForIndex[i]);
+      Console.WriteLine(report);
+      
+      indexes = indexesPrevStep;
+      stepNumForIndex = prevStepNumForIndex;
+      lengthAtStep -= stepNum;
+    }
+    var indexDump = string.Join(",", indexes);
+    Console.WriteLine($"When we're almost there, the characters from the password are at indexes {indexDump}");
   }
 
   private static void AnalysePartTwo(string seed, long start, int length)
