@@ -5,9 +5,9 @@ public static class DayEightProgram
   public static void Main(string[] args)
   {
     //var lines = File.ReadAllLines(args[1]).ToArray();
-    SolvePartOne("abcde", 60, 8, true);
+    //SolvePartOne("abcde", 60, 8, true);
 
-    SolvePartOne("gsvckrtf", 1476, 16, false);
+    //SolvePartOne("gsvckrtf", 1476, 16, false);
     SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
 
@@ -49,4 +49,23 @@ public static class DayEightProgram
     }
     Console.WriteLine(new string(result));    
   }
-}
+
+  private static char ResolveChar(char[] seed, List<Step> steps, long k)
+  {
+    var j = k;
+    while (j >= 1)
+    {
+      var relevantStep = steps.Where(st => st.ContainsIndex(j));
+      j = relevantStep.Map(j);
+    }
+    // TODO: use j as an offset into seed
+  }
+  
+  private class Step(long start, long length)
+  {
+    // Returns a smaller position that contains the same character
+    public long Map(long position)
+    {
+      // TODO
+    }   
+  }}
