@@ -5,22 +5,23 @@ public static class DayEightProgram
   public static void Main(string[] args)
   {
     //var lines = File.ReadAllLines(args[1]).ToArray();
-    SolvePartOne("abcde", 68, 8);
+    SolvePartOne("abcde", 68, 8, true);
 
-    //SolvePartOne("gsvckrtf", 1476, 16);
+    SolvePartOne("gsvckrtf", 1476, 16, false);
   }
 
-  private static void SolvePartOne(string seed, int start, int length)
+  private static void SolvePartOne(string seed, int start, int length, bool log)
   {
 var requiredLength=start+length;
 
 var n=1;
 var current=new StringBuilder(seed);
 while(current.Length < requiredLength) {
-  for(var p=2*n-1; p>=n; p--) {
+  for(var p=2*n-2; p>=n-1; p--) {
     current.Append(current[p]);
   }
-  Console.WriteLine(current);
+  if (log)
+    Console.WriteLine(current);
   n++;
 }
 
