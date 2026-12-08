@@ -4,10 +4,16 @@ public static class DayEightProgram
 {
   public static void Main(string[] args)
   {
-    //var lines = File.ReadAllLines(args[1]).ToArray();
+    Console.WriteLine("EXAMPLE:");
     //SolvePartOne("abcde", 60, 8, true);
+    
+    AnalysePartTwo("abcde", 60L, 8);
 
+    Console.WriteLine("PART ONE:");
+    AnalysePartTwo("gsvckrtf", 1476L, 16);
     //SolvePartOne("gsvckrtf", 1476, 16, false);
+
+    Console.WriteLine("PART TWO");
     AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
     //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
@@ -44,6 +50,20 @@ public static class DayEightProgram
     }
 
     Console.WriteLine($"Password becomes available at step {stepNum}");
+
+    long[] indexes = Enumerable.Range<long>(start, length).ToArray();
+    for (long step = stepNum; step > 3L; step--)
+    {
+      long[] indexesPrevStep = new long[length];
+      for (var i = 0; i < indexes.Length; i++)
+      {
+        long offset = length - i - 1;
+        indexesPrevStep[i] = indexes[i] - step + offset;
+      }
+      indexes = indexesPrevStep;
+    }
+    var indexDump = string.Join(",", indexes);
+    Console.WriteLine($"When we're almost there, the characters from the password are at indexes {indexDump}");
   }
   
   private static void SolvePartTwo(string seed, long start, int length)
