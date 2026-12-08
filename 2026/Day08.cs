@@ -67,7 +67,8 @@ public static class DayEightProgram
       {
         if (stepNumForIndex[i] == step)
         {
-          long offset = length - i - 1;
+          // distance between indexes[i] and indexesPrevStep[i] increases by 2 with each i
+          long offset = length - (i*2) - 1;
           indexesPrevStep[i] = indexes[i] - step + offset;
           var prevStepNum = step;
           var lengthAtPrevStepNum = lengthAtStep;
@@ -86,7 +87,7 @@ public static class DayEightProgram
       }
       
       var report = new StringBuilder();
-      report.AppendFormat("At step {0} mapped to indexes: ", stepNum);
+      report.AppendFormat("At step {0} mapped to indexes: ", step);
       for (int i = 0; i < indexesPrevStep.Length; i++)
         report.AppendFormat("{0} (step {1}), ", indexesPrevStep[i], prevStepNumForIndex[i]);
       Console.WriteLine(report);
