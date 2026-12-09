@@ -131,5 +131,10 @@ public static class DaySixProgram
       }
     }
 
+    public int ShortestDistance(Node a, Node b)
+    {
+      // TODO: another breadth-first search, counting the steps
+      throw new NotImplementedException();
+    }
   }
 }
