@@ -24,7 +24,7 @@ public static class DayEightProgram
   private static void SolveCompactly(string seed, long start, int length)
   {
     StringBuilder result = new StringBuilder();
-    for (long i = start; i <= start + length; i++)
+    for (long i = start; i < start + length; i++)
     {
       result.Append(SeedCharThatFeeds(i, seed));
       Console.WriteLine(result);
