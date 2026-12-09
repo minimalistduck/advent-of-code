@@ -7,17 +7,76 @@ public static class DayEightProgram
     Console.WriteLine("EXAMPLE:");
     //SolvePartOne("abcde", 60, 8, true);
     
-    AnalyseExample("abcde", 60L, 8);
+    //AnalyseExample("abcde", 60L, 8);
+    SolveCompactly("abcde", 60L, 8);
 
     Console.WriteLine("PART ONE:");
-    AnalysePartTwo("gsvckrtf", 1476L, 16);
+    //AnalysePartTwo("gsvckrtf", 1476L, 16);
     //SolvePartOne("gsvckrtf", 1476, 16, false);
 
     Console.WriteLine("PART TWO");
-    AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
+    //AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
     //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
 
+  private static SolveCompactly(string seed, long start, int length)
+  {
+    StringBuilder result = new StringBuilder();
+    for (long i = start; i <= start + length; i++)
+    {
+      var pwCharIndex = i - seed.Length;
+      result.Append(SeedCharThatFeeds(pwCharIndex));
+    }
+    Console.WriteLine(result);
+  }
+
+  // index = 1 ==> step = 1
+  // index = 3 ==> step = 2
+  // index = 4 ==> step = 3
+  
+  // Notionally the seed is at indexes [-x:0]
+  private static char SeedCharThatFeeds(long index, string seed)
+  {
+    var reducedIndex = index;
+    while (reducedIndex > 0)
+    {
+      reducedIndex = SourceIndexFor(reducedIndex);
+    }
+    // -1 shifts from 1-based to 0-based
+    var seedIndex = seed.Length + reducedIndex - 1;
+    return seed[seedIndex];
+  }
+  
+  private static long SourceIndexFor(long index)
+  {
+    var segment = SegmentContainingIndex(index);
+  
+    var distanceFromEnd = segment.CumulativeLength - index;
+  
+    return segment.Step + distanceFromEnd;
+  }
+  
+  // Expects index into the generated part (i.e. caller subtracts seed length)
+  // index is one-based
+  private static Segment SegmentContainingIndex(long index)
+  {
+    long nextStep = 1;
+    long cumulativeLength = 0;
+    while (cumulativeLength < index)
+    {
+      cumulativeLength += nextStep;
+      nextStep++;
+    }
+    return new Segment(nextStep-1, length);
+  }
+  
+  private class Segment(long step, long cumulativeLength)
+  {
+    public long Step => step;
+    public long CumulativeLength => cumulativeLength;
+    public long Start => cumulativeLength - step;
+  }  
+  
   private static void SolvePartOne(string seed, int start, int length, bool log)
   {
     var requiredLength=start-1+length;
