@@ -67,9 +67,23 @@ public static class DayNineProgram
     } while (worklist.Count < prevCount);
 
     Console.WriteLine($"After all updates, there were {worklist.Count} unfilled cells.");
-    
-    // TODO: Accumulate the result
-    var partOne = 0;
+
+    var basePrintTimes = new Dictionary<char,long>();
+    basePrintTimes['|'] = 2L;
+    basePrintTimes['-'] = 3L;
+    basePrintTimes['F'] = 5L;
+    basePrintTimes['7'] = 7L;
+    basePrintTimes['L'] = 11L;
+    basePrintTimes['J'] = 13L;
+    basePrintTimes['.'] = 0L;
+    basePrintTimes['#'] = 0L;
+
+    var partOne = 0L;
+    for (var x = 0; x < width; x++)
+    for (var y = 0; y < height; y++)
+    {
+      partOne += (1L + y + x*1000L) * basePrintTimes[grid[x,y].Content];
+    }
 
     Console.WriteLine(partOne);
   }
