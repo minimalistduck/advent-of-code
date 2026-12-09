@@ -43,7 +43,7 @@ public static class DayEightProgram
       reducedIndex = SourceIndexFor(reducedIndex);
     }
     // -1 shifts from 1-based to 0-based
-    var seedIndex = seed.Length + reducedIndex - 1;
+    var seedIndex = seed.Length + (int)reducedIndex - 1;
     return seed[seedIndex];
   }
   
@@ -67,7 +67,7 @@ public static class DayEightProgram
       cumulativeLength += nextStep;
       nextStep++;
     }
-    return new Segment(nextStep-1, length);
+    return new Segment(nextStep-1, cumulativeLength);
   }
   
   private class Segment(long step, long cumulativeLength)
