@@ -1,6 +1,6 @@
 public static class DayNineProgram
 {
-  private const string[] Example = [
+  private static readonly string[] ExampleOne = [
     "...#..",
     "......",
     "F...F.",
@@ -8,11 +8,25 @@ public static class DayNineProgram
     "......",
     "...#.."
   ];
+
+  private static readonly string[] ExampleTwo = [
+    "..........",
+    ".|.F..|...",
+    "..|....-..",
+    "...L.F-..J",
+    "L...#...-.",
+    ".....-...|",
+    "..7#L..|..",
+    "|.........",
+    "..||..-.-.",
+    ".........."
+  ];
   
   public static void Main(string[] args)
   {
-    Console.WriteLine("EXAMPLE:");
-    SolvePartOne(Example);
+    Console.WriteLine("EXAMPLES:");
+    SolvePartOne(ExampleOne);
+    SolvePartOne(ExampleTwo);
 
     Console.WriteLine("PART ONE:");
     var lines = File.ReadAllLines(args[1]).ToArray();
