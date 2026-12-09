@@ -2,7 +2,7 @@ using System.Text;
 
 public static class DayEightProgram
 {
-  private const bool DebugLogging = true;
+  private static bool DebugLogging = false;
   
   public static void Main(string[] args)
   {
@@ -12,11 +12,15 @@ public static class DayEightProgram
     //AnalyseExample("abcde", 60L, 8);
     SolveCompactly("abcde", 60L, 8);
 
+    SolveCompactly("abcde", 60L+100000000000000L, 8);
+    
     Console.WriteLine("PART ONE:");
+    SolveCompactly("gsvckrtf", 1476L, 16);
     //AnalysePartTwo("gsvckrtf", 1476L, 16);
     //SolvePartOne("gsvckrtf", 1476, 16, false);
 
     Console.WriteLine("PART TWO");
+    //SolveCompactly("gsvckrtf", 1476L+100000000000000L, 16);
     //AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
     //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
