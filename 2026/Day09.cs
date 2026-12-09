@@ -25,16 +25,16 @@ public static class DayNineProgram
   public static void Main(string[] args)
   {
     Console.WriteLine("EXAMPLES:");
-    SolvePartOne(ExampleOne);
-    SolvePartOne(ExampleTwo);
+    SolvePartOne(ExampleOne, true);
+    SolvePartOne(ExampleTwo, true);
 
     Console.WriteLine("PART ONE:");
     var lines = File.ReadAllLines(args[1]).ToArray();
     // 2600440999 is too low
-    SolvePartOne(lines);
+    SolvePartOne(lines, false);
   }
 
-  private static void SolvePartOne(string[] lines)
+  private static void SolvePartOne(string[] lines, bool dumpFinalGrid)
   {
     var height = lines.Length;
     var width = lines[0].Length;
@@ -106,12 +106,19 @@ public static class DayNineProgram
     basePrintTimes['#'] = 0L;
 
     var partOne = 0L;
-    for (var x = 0; x < width; x++)
+    StringBuilder gridDump = new StringBuilder();
     for (var y = 0; y < height; y++)
     {
-      partOne += (1L + y + x*1000L) * basePrintTimes[grid[x,y].Content];
+      for (var x = 0; x < width; x++)
+      {
+        gridDump.Append(grid[x,y].Content);
+        partOne += (1L + y + x*1000L) * basePrintTimes[grid[x,y].Content];
+      }
+      gridDump.AppendLine();
     }
 
+    if (dumpFinalGrid)
+      Console.Write(gridDump);
     Console.WriteLine(partOne);
   }
 
