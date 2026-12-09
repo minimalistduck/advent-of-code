@@ -41,7 +41,7 @@ public static class DayEightProgram
     var reducedIndex = index;
     while (reducedIndex > seed.Length)
     {
-      var newReducedIndex = SourceIndexFor(reducedIndex);
+      var newReducedIndex = SourceIndexFor(reducedIndex, seed.Length);
       if (newReducedIndex >= reducedIndex)
         throw new InvalidOperationException($"Mapped from {reducedIndex} to {newReducedIndex} - that's wrong!");
       reducedIndex = newReducedIndex;
