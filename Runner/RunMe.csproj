@@ -14,5 +14,6 @@
     <Using Include="System.Drawing" />
     <Using Include="System.IO" />
     <Using Include="System.Linq" />
+    <Using Include="System.Text" />
   </ItemGroup>
 </Project>
