@@ -142,36 +142,17 @@ public static class DayNineProgram
   
     static Cell()
     {
-      // TODO: The distinction between * and ? isn't doing anything
       Fillers["**--"] = 'J';
-      Fillers["*?--"] = 'J';
-      Fillers["?*--"] = 'J';
-      Fillers["??--"] = 'J';
       
       Fillers["*-*-"] = '-';
-      Fillers["*-?-"] = '-';
-      Fillers["?-*-"] = '-';
-      Fillers["?-?-"] = '-';
       
       Fillers["*--*"] = '7';
-      Fillers["*--?"] = '7';
-      Fillers["?--*"] = '7';
-      Fillers["?--?"] = '7';
       
       Fillers["-**-"] = 'L';
-      Fillers["-*?-"] = 'L';
-      Fillers["-?*-"] = 'L';
-      Fillers["-??-"] = 'L';
       
       Fillers["-*-*"] = '|';
-      Fillers["-*-?"] = '|';
-      Fillers["-?-*"] = '|';
-      Fillers["-?-?"] = '|';
       
       Fillers["--**"] = 'F';
-      Fillers["--*?"] = 'F';
-      Fillers["--?*"] = 'F';
-      Fillers["--??"] = 'F';
     }
     
     public Cell(char content)
@@ -214,6 +195,12 @@ public static class DayNineProgram
         }
       }
       var key = new string(info);
+      // if the in and out are certain, we know the ?'s are -'s
+      if (info.Count(c => c == '*') == 2)
+        key = key.Replace("?", "-");
+      // if two exits are blocked, we know any ? is *
+      if (info.Count(c => c == '-') == 2)
+        key = key.Replace("?", "*");
       char newContent;
       if (!Fillers.TryGetValue(key, out newContent))
       {
