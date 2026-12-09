@@ -19,7 +19,7 @@ public static class DayEightProgram
     //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
 
-  private static SolveCompactly(string seed, long start, int length)
+  private static void SolveCompactly(string seed, long start, int length)
   {
     StringBuilder result = new StringBuilder();
     for (long i = start; i <= start + length; i++)
