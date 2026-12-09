@@ -21,6 +21,8 @@ public static class DayNineProgram
     "..||..-.-.",
     ".........."
   ];
+
+  private static bool VerboseLogging = false;
   
   public static void Main(string[] args)
   {
@@ -84,6 +86,7 @@ public static class DayNineProgram
       var nextWorklist = new List<Cell>();
       prevCount = worklist.Count;
       Console.WriteLine($"In this pass, we will examine {prevCount} cells.");
+      VerboseLogging = prevCount == 19;
       foreach (var cell in worklist)
       {
         if (!cell.TryResolve())
@@ -214,10 +217,12 @@ public static class DayNineProgram
       char newContent;
       if (!Fillers.TryGetValue(key, out newContent))
       {
-        //Console.WriteLine($"Didn't find {key}");
+        if (VerboseLogging)
+          Console.WriteLine($"Didn't find {key}");
         return false;
       }
-      //Console.WriteLine($"Based on {key}, updating to {newContent}");
+      if (VerboseLogging)
+        Console.WriteLine($"Based on {key}, updating to {newContent}");
       UpdateContent(newContent);
       return true;
     }
