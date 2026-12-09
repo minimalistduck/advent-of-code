@@ -51,10 +51,11 @@ public static class DayNineProgram
       grid[0,y].SetLeftCell(oobCell);
       grid[width-1,y].SetRightCell(oobCell);
     }
-    
+
+    int prevCount;
     var nextWorklist = new List<Cell>();
     do {
-      var prevCount = worklist.Count;
+      prevCount = worklist.Count;
       foreach (var cell in worklist)
       {
         if (!cell.TryResolve())
