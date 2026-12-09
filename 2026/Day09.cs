@@ -83,6 +83,7 @@ public static class DayNineProgram
     do {
       var nextWorklist = new List<Cell>();
       prevCount = worklist.Count;
+      Console.WriteLine($"In this pass, we will examine {prevCount} cells.");
       foreach (var cell in worklist)
       {
         if (!cell.TryResolve())
