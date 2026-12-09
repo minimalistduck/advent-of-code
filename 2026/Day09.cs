@@ -1,9 +1,22 @@
 public static class DayNineProgram
 {
+  private const string[] Example = [
+    "...#..",
+    "......",
+    "F...F.",
+    "L..7..",
+    "......",
+    "...#.."
+  ];
+  
   public static void Main(string[] args)
   {
-    var lines = File.ReadAllLines(args[1]).ToArray();
+    Console.WriteLine("EXAMPLE:");
+    SolvePartOne(Example);
 
+    Console.WriteLine("PART ONE:");
+    var lines = File.ReadAllLines(args[1]).ToArray();
+    // 2600440999 is too low
     SolvePartOne(lines);
   }
 
