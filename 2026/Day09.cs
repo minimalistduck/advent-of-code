@@ -92,11 +92,28 @@ public static class DayNineProgram
     {
       // TODO: Add fillers with uncertainty
       Fillers["**--"] = 'J';
+      Fillers["*?--"] = 'J';
+      Fillers["?*--"] = 'J';
+      
       Fillers["*-*-"] = '-';
+      Fillers["*-?-"] = '-';
+      Fillers["?-*-"] = '-';
+      
       Fillers["*--*"] = '7';
+      Fillers["*--?"] = '7';
+      Fillers["?--*"] = '7';
+      
       Fillers["-**-"] = 'L';
+      Fillers["-*?-"] = 'L';
+      Fillers["-?*-"] = 'L';
+      
       Fillers["-*-*"] = '|';
+      Fillers["-*-?"] = '|';
+      Fillers["-?-*"] = '|';
+      
       Fillers["--**"] = 'F';
+      Fillers["--*?"] = 'F';
+      Fillers["--?*"] = 'F';
     }
     
     public Cell(char content)
