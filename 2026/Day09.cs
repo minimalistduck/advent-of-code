@@ -138,7 +138,6 @@ public static class DayNineProgram
   
     static Cell()
     {
-      // TODO: Add fillers with uncertainty
       Fillers["**--"] = 'J';
       Fillers["*?--"] = 'J';
       Fillers["?*--"] = 'J';
@@ -206,7 +205,11 @@ public static class DayNineProgram
       var key = new string(info);
       char newContent;
       if (!Fillers.TryGetValue(key, out newContent))
+      {
+        Console.WriteLine($"Didn't find {key}");
         return false;
+      }
+      Console.WriteLine($"Based on {key}, updating to {newContent}")
       UpdateContent(newContent);
       return true;
     }
