@@ -26,8 +26,7 @@ public static class DayEightProgram
     StringBuilder result = new StringBuilder();
     for (long i = start; i <= start + length; i++)
     {
-      long pwCharIndex = i - (long)seed.Length;
-      result.Append(SeedCharThatFeeds(pwCharIndex, seed));
+      result.Append(SeedCharThatFeeds(i, seed));
       Console.WriteLine(result);
     }
   }
@@ -40,7 +39,7 @@ public static class DayEightProgram
   private static char SeedCharThatFeeds(long index, string seed)
   {
     var reducedIndex = index;
-    while (reducedIndex > 0)
+    while (reducedIndex > seed.Length)
     {
       var newReducedIndex = SourceIndexFor(reducedIndex);
       if (newReducedIndex >= reducedIndex)
@@ -48,32 +47,29 @@ public static class DayEightProgram
       reducedIndex = newReducedIndex;
     }
     // -1 shifts from 1-based to 0-based
-    var seedIndex = seed.Length + (int)reducedIndex - 1;
-    return seed[seedIndex];
+    return seed[(int)reducedIndex - 1];
   }
   
-  private static long SourceIndexFor(long index)
+  private static long SourceIndexFor(long index, long seedLength)
   {
-    var segment = SegmentContainingIndex(index);
+    var segment = SegmentContainingIndex(index, seedLength);
   
     var distanceFromEnd = segment.CumulativeLength - index;
     if (DebugLogging)
       Console.WriteLine($"{index} is {distanceFromEnd} from the end of the string produced at step {segment.Step}");
-    return segment.Step + distanceFromEnd;
+    return seedLength + segment.Step + distanceFromEnd;
   }
   
-  // Expects index into the generated part (i.e. caller subtracts seed length)
-  // index is one-based
-  private static Segment SegmentContainingIndex(long index)
+  private static Segment SegmentContainingIndex(long index, long seedLength)
   {
     long nextStep = 1;
-    long cumulativeLength = 0;
+    long cumulativeLength = seedLength;
     while (cumulativeLength < index)
     {
       cumulativeLength += nextStep;
       nextStep++;
     }
-    return new Segment(nextStep-1, cumulativeLength);
+    return new Segment(seedLength + nextStep-1, cumulativeLength);
   }
   
   private class Segment(long step, long cumulativeLength)
