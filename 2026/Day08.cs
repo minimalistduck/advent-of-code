@@ -31,8 +31,10 @@ public static class DayEightProgram
     for (long i = start; i < start + length; i++)
     {
       result.Append(SeedCharThatFeeds(i, seed));
-      Console.WriteLine(result);
+      if (DebugLogging)
+        Console.WriteLine(result);
     }
+    Console.WriteLine(result);
   }
 
   // index = 1 ==> step = 1
