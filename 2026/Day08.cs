@@ -24,8 +24,8 @@ public static class DayEightProgram
     StringBuilder result = new StringBuilder();
     for (long i = start; i <= start + length; i++)
     {
-      var pwCharIndex = i - seed.Length;
-      result.Append(SeedCharThatFeeds(pwCharIndex));
+      long pwCharIndex = i - (long)seed.Length;
+      result.Append(SeedCharThatFeeds(pwCharIndex, seed));
     }
     Console.WriteLine(result);
   }
