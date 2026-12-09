@@ -213,10 +213,10 @@ public static class DayNineProgram
       char newContent;
       if (!Fillers.TryGetValue(key, out newContent))
       {
-        Console.WriteLine($"Didn't find {key}");
+        //Console.WriteLine($"Didn't find {key}");
         return false;
       }
-      Console.WriteLine($"Based on {key}, updating to {newContent}");
+      //Console.WriteLine($"Based on {key}, updating to {newContent}");
       UpdateContent(newContent);
       return true;
     }
