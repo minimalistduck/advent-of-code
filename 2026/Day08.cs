@@ -69,7 +69,7 @@ public static class DayEightProgram
       cumulativeLength += nextStep;
       nextStep++;
     }
-    return new Segment(seedLength + nextStep-1, cumulativeLength);
+    return new Segment(nextStep-1, cumulativeLength);
   }
   
   private class Segment(long step, long cumulativeLength)
