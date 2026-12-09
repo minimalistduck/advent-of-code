@@ -209,7 +209,7 @@ public static class DayNineProgram
         Console.WriteLine($"Didn't find {key}");
         return false;
       }
-      Console.WriteLine($"Based on {key}, updating to {newContent}")
+      Console.WriteLine($"Based on {key}, updating to {newContent}");
       UpdateContent(newContent);
       return true;
     }
