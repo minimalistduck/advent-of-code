@@ -20,7 +20,7 @@ public static class DayEightProgram
     //SolvePartOne("gsvckrtf", 1476, 16, false);
 
     Console.WriteLine("PART TWO");
-    //SolveCompactly("gsvckrtf", 1476L+100000000000000L, 16);
+    SolveCompactly("gsvckrtf", 1476L+100000000000000L, 16);
     //AnalysePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
     //SolvePartTwo("gsvckrtf", 1476L+100000000000000L, 16);
   }
