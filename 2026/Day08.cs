@@ -57,7 +57,7 @@ public static class DayEightProgram
     var distanceFromEnd = segment.CumulativeLength - index;
     if (DebugLogging)
       Console.WriteLine($"{index} is {distanceFromEnd} from the end of the string produced at step {segment.Step}");
-    return seedLength + segment.Step + distanceFromEnd;
+    return segment.Step + distanceFromEnd;
   }
   
   private static Segment SegmentContainingIndex(long index, long seedLength)
