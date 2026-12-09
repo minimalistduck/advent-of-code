@@ -53,8 +53,8 @@ public static class DayNineProgram
     }
 
     int prevCount;
-    var nextWorklist = new List<Cell>();
     do {
+      var nextWorklist = new List<Cell>();
       prevCount = worklist.Count;
       foreach (var cell in worklist)
       {
