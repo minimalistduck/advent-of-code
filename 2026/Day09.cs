@@ -225,6 +225,7 @@ public static class DayNineProgram
     {
       if (_content != '.')
         throw new InvalidOperationException($"Cell's content had already been set to {_content}");
+      _content = newContent;
     }
   
     public void SetLeftCell(Cell other)
