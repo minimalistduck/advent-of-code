@@ -2,6 +2,8 @@ using System.Text;
 
 public static class DayEightProgram
 {
+  private const bool DebugLogging = true;
+  
   public static void Main(string[] args)
   {
     Console.WriteLine("EXAMPLE:");
@@ -26,8 +28,8 @@ public static class DayEightProgram
     {
       long pwCharIndex = i - (long)seed.Length;
       result.Append(SeedCharThatFeeds(pwCharIndex, seed));
+      Console.WriteLine(result);
     }
-    Console.WriteLine(result);
   }
 
   // index = 1 ==> step = 1
@@ -40,7 +42,10 @@ public static class DayEightProgram
     var reducedIndex = index;
     while (reducedIndex > 0)
     {
-      reducedIndex = SourceIndexFor(reducedIndex);
+      var newReducedIndex = SourceIndexFor(reducedIndex);
+      if (newReducedIndex >= reducedIndex)
+        throw new InvalidOperationException($"Mapped from {reducedIndex} to {newReducedIndex} - that's wrong!");
+      reducedIndex = newReducedIndex;
     }
     // -1 shifts from 1-based to 0-based
     var seedIndex = seed.Length + (int)reducedIndex - 1;
@@ -52,7 +57,8 @@ public static class DayEightProgram
     var segment = SegmentContainingIndex(index);
   
     var distanceFromEnd = segment.CumulativeLength - index;
-  
+    if (DebugLogging)
+      Console.WriteLine($"{index} is {distanceFromEnd} from the end of the string produced at step {segment.Step}");
     return segment.Step + distanceFromEnd;
   }
   
