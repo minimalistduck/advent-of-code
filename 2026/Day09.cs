@@ -138,29 +138,36 @@ public static class DayNineProgram
   
     static Cell()
     {
+      // TODO: The distinction between * and ? isn't doing anything
       Fillers["**--"] = 'J';
       Fillers["*?--"] = 'J';
       Fillers["?*--"] = 'J';
+      Fillers["??--"] = 'J';
       
       Fillers["*-*-"] = '-';
       Fillers["*-?-"] = '-';
       Fillers["?-*-"] = '-';
+      Fillers["?-?-"] = '-';
       
       Fillers["*--*"] = '7';
       Fillers["*--?"] = '7';
       Fillers["?--*"] = '7';
+      Fillers["?--?"] = '7';
       
       Fillers["-**-"] = 'L';
       Fillers["-*?-"] = 'L';
       Fillers["-?*-"] = 'L';
+      Fillers["-??-"] = 'L';
       
       Fillers["-*-*"] = '|';
       Fillers["-*-?"] = '|';
       Fillers["-?-*"] = '|';
+      Fillers["-?-?"] = '|';
       
       Fillers["--**"] = 'F';
       Fillers["--*?"] = 'F';
       Fillers["--?*"] = 'F';
+      Fillers["--??"] = 'F';
     }
     
     public Cell(char content)
