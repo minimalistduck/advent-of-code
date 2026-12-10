@@ -9,7 +9,7 @@ public static class DayTenProgram
 
   private static void SolvePartOne(string[] lines)
   {
-    var partOne = 0L;
+    var partOne = 1L;
     List<string> subProblemLines = new List<string>();
     // append an empty line so that the last subproblem gets processed
     foreach (var line in lines.Concat(new string[] { string.Empty }))
