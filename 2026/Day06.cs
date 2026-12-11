@@ -56,7 +56,7 @@ public static class DaySixProgram
   {
     var corners = graph.Corners;
 
-    foreach (var keyNode in new string[] { "1","2","3" })
+    foreach (var keyNode in new string[] { "1","2","3","2026" })
     {
       foreach (var cornerNode in corners)
       {
@@ -133,8 +133,23 @@ public static class DaySixProgram
 
     public int ShortestDistance(string a, string b)
     {
-      // TODO: another breadth-first search, counting the steps
-      throw new NotImplementedException();
+      var explored = new HashSet<string>();
+      var d = 0;
+      var frontier = new HashSet<string>();
+      frontier.Add(a);
+      do
+      {
+        var nextFrontier = new HashSet<string>();
+        foreach (var n in frontier)
+        {
+          nextFrontier.UnionWith(_adj[n]);
+        }
+        explored.UnionWith(frontier);
+        nextFrontier.RemoveAll(explored);
+        frontier = nextFrontier;
+        d++;
+      } while (!frontier.Contains(b));
+      return d;
     }
   }
 }
