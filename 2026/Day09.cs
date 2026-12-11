@@ -89,8 +89,9 @@ public static class DayNineProgram
     do {
       var nextWorklist = new List<Cell>();
       prevCount = worklist.Count;
-      Console.WriteLine($"In this pass, we will examine {prevCount} cells.");
-      VerboseLogging = prevCount == 19;
+      if (VerboseLogging)
+        Console.WriteLine($"In this pass, we will examine {prevCount} cells.");
+      //VerboseLogging = prevCount == 19;
       foreach (var cell in worklist)
       {
         if (!cell.TryResolve())
