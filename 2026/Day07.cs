@@ -142,7 +142,8 @@ public static class DaySevenProgram
       {
         var iRuleNodes = new HashSet<string>(relevantRules[i].Nodes.Select(n => n.Name));
         var jRuleNodes = new HashSet<string>(relevantRules[j].Nodes.Select(n => n.Name));
-        if (iRuleNodes.IntersectWith(jRuleNodes).Count > 1)
+        iRuleNodes.IntersectWith(jRuleNodes);
+        if (iRuleNodes.Count > 1)
         {
           Console.WriteLine(relevantRules[i]);
           Console.WriteLine(relevantRules[j]);
