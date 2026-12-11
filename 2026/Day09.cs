@@ -191,7 +191,7 @@ public static class DayNineProgram
 
       if (_exploringLength == _cellsToFill.Length)
       {
-        if (possibles.Length > 1)
+        if (possibles.Count > 1)
           throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
         Found.Invoke(this, EventArgs.Empty);
       }
