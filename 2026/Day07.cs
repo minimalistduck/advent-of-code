@@ -94,25 +94,23 @@ public static class DaySevenProgram
 
     worklist = new Queue<string>(reachable);
     int counter = 0;
-    while (worklist.Any())
+    int sinceLastUpdate = 0;
+    while (worklist.Any() && sinceLastUpdated != worklist.Count)
     {
       var curr = worklist.Dequeue();
       var location = nodes[curr].TryResolve();
-      if (!location.HasValue)
-        worklist.Enqueue(curr);
-      counter++;
-      if (counter % 10_000 == 0)
+      if (location.HasValue)
       {
-        Console.WriteLine($"After {counter} tries, there were {worklist.Count} still unresolved");
-        if (nodes[target].IsResolved)
-        {
-          var pos = nodes[target].TryResolve().Value;
-          Console.WriteLine($"But we do know that {target} is at {pos}");
-        }
+        sinceLastUpdate = 0;
       }
-      if (counter > 100_000)
-        throw new InvalidOperationException("Looks like we're not achieving resolution");
+      else
+      {
+        worklist.Enqueue(curr);
+        sinceLastUpdate++;
+      }
     }
+    if (worklist.Any())
+      throw new NotSupportedException($"This algorithm is not capable of locating {worklist.Count} of the nodes.");
     var targetLocation = nodes[target].TryResolve().Value;
     Console.WriteLine($"{target} is at {targetLocation}.");
   }
