@@ -277,13 +277,13 @@ public static class DayNineProgram
 
     public void Search()
     {
-      while (_exploringLength != -1)
+      do
       {
         if (!TryMoveNext())
         {
           Backtrack();
         }
-      }
+      } while (_exploringLength != 0);
     }
 
     public string GetSearchLog()
