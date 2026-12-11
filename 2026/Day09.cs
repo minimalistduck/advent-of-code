@@ -152,7 +152,15 @@ public static class DayNineProgram
     VerboseLogging = true;
     var searcher = new Searcher(cells);
     searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); };
-    searcher.Search();
+    try
+    {
+      searcher.Search();
+    }
+    catch (InvalidOperationException)
+    {
+      Console.WriteLine(searcher.GetSearchLog());
+      throw;
+    }
   }
 
   private class Searcher
@@ -161,6 +169,7 @@ public static class DayNineProgram
     private Queue<char>[] _unexplored;
     private char[] _exploring;
     private int _exploringLength;
+    private StringBuilder _searchLog;
     
     public Searcher(IEnumerable<Cell> unfilledCells)
     {
@@ -172,6 +181,8 @@ public static class DayNineProgram
       }
       _exploring = Enumerable.Repeat('.', _cellsToFill.Length).ToArray();
       _exploringLength = 0;
+
+      _searchLog = new StringBuilder();
     }
 
     public event EventHandler Found;
@@ -180,13 +191,18 @@ public static class DayNineProgram
     {
       var possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
       if (!possibles.Any())
+      {
+        _searchLog.Append("nX");
         return false;
+      }
 
       _exploring[_exploringLength] = possibles[0];
       _cellsToFill[_exploringLength].UpdateContent(possibles[0]);
 
       if (_unexplored[_exploringLength].Any())
+      {
         throw new InvalidOperationException($"The unexplored queue at position {_exploringLength} is not empty");
+      }
       
       for (int p = 1; p < possibles.Count; p++)
       {
@@ -206,18 +222,24 @@ public static class DayNineProgram
           throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
         Found.Invoke(this, EventArgs.Empty);
       }
-      
+
+      _searchLog.Append("nY");
       return true;
     }
 
     public bool TryMoveSideways()
     {
       if (!_unexplored[_exploringLength].Any())
+      {
+        _searchLog.Append("sX");
         return false;
+      }
 
       var newChar = _unexplored[_exploringLength].Dequeue();
       _exploring[_exploringLength] = newChar;
       _cellsToFill[_exploringLength].UpdateContent(newChar);
+
+      _searchLog.Append("sY");
       return true;
     }
 
@@ -226,6 +248,8 @@ public static class DayNineProgram
       _exploring[_exploringLength] = '.';
       _cellsToFill[_exploringLength].UpdateContent('.');
       _exploringLength--;
+
+      _searchLog.Append("b");
     }
 
     public void Search()
@@ -240,6 +264,11 @@ public static class DayNineProgram
           }
         }
       }
+    }
+
+    public string GetSearchLog()
+    {
+      return _searchLog.ToString();
     }
   }
 
