@@ -27,17 +27,11 @@ public static class DayNineProgram
   public static void Main(string[] args)
   {
     Console.WriteLine("EXAMPLES:");
-    SolvePartOne(ExampleOne, true);
-    SolvePartOne(ExampleTwo, true);
+    //SolvePartOne(ExampleOne, true);
+    //SolvePartOne(ExampleTwo, true);
 
     Console.WriteLine("PART ONE:");
     var lines = File.ReadAllLines(args[1]).ToArray();
-    // 2600440999 is too low
-    SolvePartOne(lines, false);
-  }
-
-  private static void SolvePartOne(string[] lines, bool dumpFinalGrid)
-  {
     var height = lines.Length;
     var width = lines[0].Length;
     var worklist = new List<Cell>();
@@ -81,6 +75,14 @@ public static class DayNineProgram
       grid[width-1,y].SetRightCell(oobCell);
     }
 
+    // 2600440999 is too low
+    var finalWorklist = SolvePartOne(width, height, grid, false);
+
+    SolvePartTwo(finalWorklist, width, height, grid);
+  }
+
+  private static List<Cell> SolvePartOne(int width, int height, Cell[,] grid, bool dumpFinalGrid)
+  {
     int prevCount;
     do {
       var nextWorklist = new List<Cell>();
@@ -99,6 +101,26 @@ public static class DayNineProgram
 
     Console.WriteLine($"After all updates, there were {worklist.Count} unfilled cells.");
 
+    var partOne = CostToPrint(width, height, grid);
+    
+    if (dumpFinalGrid)
+    {
+      StringBuilder gridDump = new StringBuilder();
+      for (var y = 0; y < height; y++)
+      {
+        for (var x = 0; x < width; x++)
+        {
+          gridDump.Append(grid[x,y].Content);
+        }
+        gridDump.AppendLine();
+      }
+      Console.Write(gridDump);
+    }
+    Console.WriteLine(partOne);
+  }
+
+  private static long CostToPrint(int width, int height, Cell[,] grid)
+  {
     var basePrintTimes = new Dictionary<char,long>();
     basePrintTimes['|'] = 2L;
     basePrintTimes['-'] = 3L;
@@ -109,28 +131,102 @@ public static class DayNineProgram
     basePrintTimes['.'] = 0L;
     basePrintTimes['#'] = 0L;
 
-    var partOne = 0L;
-    StringBuilder gridDump = new StringBuilder();
+    var result = 0L;
     for (var y = 0; y < height; y++)
     {
       for (var x = 0; x < width; x++)
       {
-        gridDump.Append(grid[x,y].Content);
-        partOne += (1L + y + x*1000L) * basePrintTimes[grid[x,y].Content];
+        result += (1L + y + x*1000L) * basePrintTimes[grid[x,y].Content];
       }
-      gridDump.AppendLine();
     }
-
-    if (dumpFinalGrid)
-      Console.Write(gridDump);
-    Console.WriteLine(partOne);
+    return result;
   }
 
-  private static void SolvePartTwo(string[] lines)
+  private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
-    var partTwo = 0;
+    var searcher = new Searcher(cells);
+    searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); }
+    searcher.Search();
+  }
 
-    Console.WriteLine(partTwo);
+  private class Searcher
+  {
+    private readonly Cell[] _cellsToFill;
+    private Queue<char>[] _unexplored;
+    private char[] _exploring;
+    private int _exploringLength;
+    
+    public Searcher(IEnumerable<Cell> unfilledCells)
+    {
+      _cellsToFill = unfilledCells.ToArray();
+      _unexplored = new Queue<char>[_cellsToFill.Length];
+      for (int i = 0; i < _cellsToFill.Length; i++)
+      {
+        _unexplored[i] = new Queue<char>();
+      }
+      _exploring = Enumerable.Repeat('.', _cellsToFill.Length).ToArray();
+      _exploringLength = 0;
+    }
+
+    public event EventHandler Found;
+
+    public bool TryMoveNext()
+    {
+      char[] possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
+      if (possibles.Length == 0)
+        return false;
+
+      _exploring[_exploringLength] = possibles[0];
+      _cellsToFill[_exploringLength].UpdateContent(possibles[0]);
+
+      for (int p = 1; p < possibles.Length; p++)
+      {
+        _unexplored[_exploringLength].Enqueue(possibles[p]);
+      }
+
+      _exploringLength++;
+
+      if (_exploringLength == _cellsToFill.Length)
+      {
+        if (possibles.Length > 1)
+          throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
+        Found.Invoke(this, EventArgs.Empty);
+      }
+      
+      return true;
+    }
+
+    public bool TryMoveSideways()
+    {
+      if (!_unexplored[_exploringLength].Any())
+        return false;
+
+      var newChar = _unexplored[_exploringLength].Dequeue();
+      _exploring[_exploringLength] = newChar;
+      _cellsToFill[_exploringLength].UpdateContent(newChar);
+      return true;
+    }
+
+    public void Backtrack()
+    {
+      _exploring[_exploringLength] = '.';
+      _cellsToFill[_exploringLength].UpdateContent('.');
+      _exploringLength--;
+    }
+
+    public void Search()
+    {
+      while (_exploringLength != -1)
+      {
+        if (!TryMoveNext())
+        {
+          while (!TryMoveSideways() && _exploringLength != -1)
+          {
+            Backtrack();
+          }
+        }
+      }
+    }
   }
 
   private class Cell
@@ -143,15 +239,10 @@ public static class DayNineProgram
     static Cell()
     {
       Fillers["**--"] = 'J';
-      
       Fillers["*-*-"] = '-';
-      
       Fillers["*--*"] = '7';
-      
       Fillers["-**-"] = 'L';
-      
       Fillers["-*-*"] = '|';
-      
       Fillers["--**"] = 'F';
     }
     
@@ -214,10 +305,8 @@ public static class DayNineProgram
       return true;
     }
     
-    private void UpdateContent(char newContent)
+    public void UpdateContent(char newContent)
     {
-      if (_content != '.')
-        throw new InvalidOperationException($"Cell's content had already been set to {_content}");
       _content = newContent;
     }
   
@@ -239,6 +328,11 @@ public static class DayNineProgram
     public void SetBottomCell(Cell other)
     {
       _adjacentCells[3] = other;
-    }    
+    }
+
+    public char[] GetPossibleFillers()
+    {
+      throw new NotImplementedException();
+    }
   }
 }
