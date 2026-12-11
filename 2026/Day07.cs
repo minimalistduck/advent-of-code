@@ -93,9 +93,8 @@ public static class DaySevenProgram
     Console.WriteLine($"{reachable.Count - 1} nodes are reachable from {target}");
 
     worklist = new Queue<string>(reachable);
-    int counter = 0;
     int sinceLastUpdate = 0;
-    while (worklist.Any() && sinceLastUpdated != worklist.Count)
+    while (worklist.Any() && sinceLastUpdate != worklist.Count)
     {
       var curr = worklist.Dequeue();
       var location = nodes[curr].TryResolve();
