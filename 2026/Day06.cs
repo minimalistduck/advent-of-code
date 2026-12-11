@@ -116,18 +116,18 @@ public static class DaySixProgram
         var cornersInAnyOrder = _adj.Where(kvp => kvp.Value.Count == 2)
           .Select(kvp => kvp.Key).ToArray();
         var explored = new HashSet<string>();
-        var curr = result[0];
+        var curr = cornersInAnyOrder[0];
         do
         {
           do
           {
             explored.Add(curr);
             var adjacentEdgeNodes = new HashSet<string>(_adj[curr].Where(n => _adj[n].Count < 4));
-            adjacentEdgeNodes.RemoveAll(explored);
+            adjacentEdgeNodes.ExceptWith(explored);
             curr = adjacentEdgeNodes.First();
           } while (_adj[curr].Count > 2);
           yield return curr;
-        } while (curr != result[0]);
+        } while (curr != cornersInAnyOrder[0]);
       }
     }
 
@@ -145,7 +145,7 @@ public static class DaySixProgram
           nextFrontier.UnionWith(_adj[n]);
         }
         explored.UnionWith(frontier);
-        nextFrontier.RemoveAll(explored);
+        nextFrontier.ExceptWith(explored);
         frontier = nextFrontier;
         d++;
       } while (!frontier.Contains(b));
