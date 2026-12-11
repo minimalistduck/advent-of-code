@@ -214,6 +214,8 @@ public static class DayNineProgram
       {
         var log = new string(_exploring.Take(_exploringLength).ToArray());
         Console.WriteLine(log);
+        if (_searchLog.Length > 5000)
+          VerboseLogging = false;
       }
 
       if (_exploringLength == _cellsToFill.Length)
@@ -223,7 +225,9 @@ public static class DayNineProgram
         Found.Invoke(this, EventArgs.Empty);
       }
 
-      _searchLog.Append("nY");
+      if (VerboseLogging)
+        _searchLog.Append("nY");
+      
       return true;
     }
 
@@ -231,7 +235,8 @@ public static class DayNineProgram
     {
       if (!_unexplored[_exploringLength].Any())
       {
-        _searchLog.Append("sX");
+        if (VerboseLogging)
+          _searchLog.Append("sX");
         return false;
       }
 
@@ -239,17 +244,27 @@ public static class DayNineProgram
       _exploring[_exploringLength] = newChar;
       _cellsToFill[_exploringLength].UpdateContent(newChar);
 
-      _searchLog.Append("sY");
+      if (VerboseLogging)
+        _searchLog.Append("sY");
       return true;
     }
 
     public void Backtrack()
     {
-      _exploring[_exploringLength] = '.';
-      _cellsToFill[_exploringLength].UpdateContent('.');
+      // I don't **think** we need to reset the character at _exploringLength
       _exploringLength--;
 
-      _searchLog.Append("b");
+      if (TryMoveSideways())
+      {
+        _exploringLength++;
+      }
+      else
+      {
+        _exploring[_exploringLength] = '.';
+        _cellsToFill[_exploringLength].UpdateContent('.');
+        if (VerboseLogging)
+          _searchLog.Append("b");
+      }
     }
 
     public void Search()
@@ -258,10 +273,7 @@ public static class DayNineProgram
       {
         if (!TryMoveNext())
         {
-          while (!TryMoveSideways() && _exploringLength != -1)
-          {
-            Backtrack();
-          }
+          Backtrack();
         }
       }
     }
