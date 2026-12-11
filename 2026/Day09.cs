@@ -76,13 +76,14 @@ public static class DayNineProgram
     }
 
     // 2600440999 is too low
-    var finalWorklist = SolvePartOne(width, height, grid, false);
+    var finalWorklist = SolvePartOne(worklist, width, height, grid, false);
 
     SolvePartTwo(finalWorklist, width, height, grid);
   }
 
-  private static List<Cell> SolvePartOne(int width, int height, Cell[,] grid, bool dumpFinalGrid)
+  private static List<Cell> SolvePartOne(IEnumerable<Cell> initialWorklist, int width, int height, Cell[,] grid, bool dumpFinalGrid)
   {
+    var worklist = initialWorklist.ToList();
     int prevCount;
     do {
       var nextWorklist = new List<Cell>();
@@ -117,6 +118,8 @@ public static class DayNineProgram
       Console.Write(gridDump);
     }
     Console.WriteLine(partOne);
+
+    return worklist;
   }
 
   private static long CostToPrint(int width, int height, Cell[,] grid)
