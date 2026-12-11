@@ -78,6 +78,7 @@ public static class DayNineProgram
     // 2600440999 is too low
     var finalWorklist = SolvePartOne(worklist, width, height, grid, false);
 
+    Console.WriteLine("PART TWO:");
     SolvePartTwo(finalWorklist, width, height, grid);
   }
 
@@ -147,6 +148,7 @@ public static class DayNineProgram
 
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
+    VerboseLogging = true;
     var searcher = new Searcher(cells);
     searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); };
     searcher.Search();
@@ -188,6 +190,11 @@ public static class DayNineProgram
       }
 
       _exploringLength++;
+      if (VerboseLogging)
+      {
+        var log = new string(_exploring.Take(_exploringLength).ToArray());
+        Console.WriteLine(log);
+      }
 
       if (_exploringLength == _cellsToFill.Length)
       {
