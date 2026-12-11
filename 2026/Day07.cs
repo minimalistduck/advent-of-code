@@ -121,7 +121,7 @@ public static class DaySevenProgram
   {
     var relevantNodes = new Dictionary<string, Node>();
     foreach (var r in remaining)
-      relevantNodes = nodes[r];
+      relevantNodes[r] = nodes[r];
 
     foreach (var topNode in relevantNodes.OrderByDescending(kvp => kvp.Value.RuleCount).Take(5))
     {
