@@ -185,6 +185,9 @@ public static class DayNineProgram
       _exploring[_exploringLength] = possibles[0];
       _cellsToFill[_exploringLength].UpdateContent(possibles[0]);
 
+      if (_unexplored[_exploringLength].Any())
+        throw new InvalidOperationException($"The unexplored queue at position {_exploringLength} is not empty");
+      
       for (int p = 1; p < possibles.Count; p++)
       {
         _unexplored[_exploringLength].Enqueue(possibles[p]);
