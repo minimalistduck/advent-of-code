@@ -109,9 +109,24 @@ public static class DaySevenProgram
       }
     }
     if (worklist.Any())
+    {
+      ExtendedDiagnosis(worklist, nodes);
       throw new NotSupportedException($"This algorithm is not capable of locating {worklist.Count} of the nodes.");
+    }
     var targetLocation = nodes[target].TryResolve().Value;
     Console.WriteLine($"{target} is at {targetLocation}.");
+  }
+
+  private static void ExtendedDiagnosis(IEnumerable<string> remaining, Dictionary<string, Node> nodes)
+  {
+    var relevantNodes = new Dictionary<string, Node>();
+    foreach (var r in remaining)
+      relevantNodes = nodes[r];
+
+    foreach (var topNode in relevantNodes.OrderByDescending(kvp => kvp.Value.RuleCount).Take(5))
+    {
+      Console.WriteLine(topNode);
+    }
   }
 
   private class Node(string name)
@@ -154,6 +169,14 @@ public static class DaySevenProgram
     }
 
     public bool IsResolved => _location.HasValue;
+
+    public int RuleCount => _related.Count;
+
+    public override string ToString()
+    {
+      var rules = string.Join("; ", _related);
+      return $"{Name} - {rules}";
+    }
   }
 
   // Represents a rule that determines the location of a node,
@@ -170,6 +193,9 @@ public static class DaySevenProgram
   {
     public override IEnumerable<Node> Nodes => Enumerable.Empty<Node>();
     public override Point? TryResolve(Node nodeToLocate) => location;
+
+    public override string ToString() =>
+      $"At {location}";
   }
 
   private class OffsetRule(Node fromNode, Node toNode, Point offset) : Rule
@@ -200,6 +226,9 @@ public static class DaySevenProgram
       
       return null;
     }
+
+    public override string ToString() =>
+      $"{fromNode.Name}|{offset}|{toNode.Name}";
   }
 
   private class EquidistantRule(Node startNode, Node midNode, Node endNode) : Rule
@@ -251,5 +280,8 @@ public static class DaySevenProgram
         return new Point(start.X + deltaX, start.Y + deltaY);
       }
     }
+
+    public override string ToString() =>
+      $"{startNode.Name}|{midNode.Name}|{endNode.Name}";
   }
 }
