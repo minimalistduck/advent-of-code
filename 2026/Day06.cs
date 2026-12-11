@@ -124,10 +124,10 @@ public static class DaySixProgram
             explored.Add(curr);
             var adjacentEdgeNodes = new HashSet<string>(_adj[curr].Where(n => _adj[n].Count < 4));
             adjacentEdgeNodes.ExceptWith(explored);
-            curr = adjacentEdgeNodes.First();
-          } while (_adj[curr].Count > 2);
-          yield return curr;
-        } while (curr != cornersInAnyOrder[0]);
+            curr = adjacentEdgeNodes.FirstOrDefault();
+          } while (curr is not null && _adj[curr].Count > 2);
+          yield return curr ?? cornersInAnyOrder[0]; // curr null => come full circle
+        } while (curr is not null);
       }
     }
 
