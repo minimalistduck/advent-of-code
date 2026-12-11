@@ -172,14 +172,14 @@ public static class DayNineProgram
 
     public bool TryMoveNext()
     {
-      char[] possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
-      if (possibles.Length == 0)
+      var possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
+      if (!possibles.Any())
         return false;
 
       _exploring[_exploringLength] = possibles[0];
       _cellsToFill[_exploringLength].UpdateContent(possibles[0]);
 
-      for (int p = 1; p < possibles.Length; p++)
+      for (int p = 1; p < possibles.Count; p++)
       {
         _unexplored[_exploringLength].Enqueue(possibles[p]);
       }
@@ -266,8 +266,8 @@ public static class DayNineProgram
       "#|FL", // right
       "#-7F", // bottom
     };
-    
-    public bool TryResolve()
+
+    private char[] GetDirectionInfo()
     {
       char[] info = new char[Directions];
       for (int d = 0; d < Directions; d++)
@@ -285,6 +285,12 @@ public static class DayNineProgram
           info[d] = '?';
         }
       }
+      return info;
+    }
+    
+    public bool TryResolve()
+    {
+      var info = GetDirectionInfo();
       var key = new string(info);
       // if the in and out are certain, we know the ?'s are -'s
       if (info.Count(c => c == '*') == 2)
@@ -330,9 +336,32 @@ public static class DayNineProgram
       _adjacentCells[3] = other;
     }
 
-    public char[] GetPossibleFillers()
+    public List<char> GetPossibleFillers()
     {
-      throw new NotImplementedException();
+      var result = new List<char>(4);
+      
+      var info = GetDirectionInfo();
+      if (info.Count(c => c == '-') >= 3)
+        return result;
+
+      foreach (var kvp in Fillers)
+      {
+        if (CanAccept(info, kvp.Key))
+        {
+          result.Add(kvp.Value);
+        }
+      }
+      return result;
+    }
+
+    private static bool CanAccept(char[] pattern, string exact)
+    {
+      for (int d = 0; d < Directions; d++)
+      {
+        if (exact[d] == '*' && pattern[d] == '-')
+          return false;
+      }
+      return true;
     }
   }
 }
