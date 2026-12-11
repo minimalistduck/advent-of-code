@@ -145,7 +145,7 @@ public static class DayNineProgram
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
     var searcher = new Searcher(cells);
-    searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); }
+    searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); };
     searcher.Search();
   }
 
