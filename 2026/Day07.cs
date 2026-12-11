@@ -156,7 +156,7 @@ public static class DaySevenProgram
         }
         else
         {
-          Array.Reverse(jRulesNodes);
+          Array.Reverse(jRuleNodes);
           if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[1] == jRuleNodes[1])
           {
             Console.WriteLine($"{iRuleNodes[2]}={jRuleNodes[2]}");
