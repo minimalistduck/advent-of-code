@@ -134,19 +134,41 @@ public static class DaySevenProgram
       Console.WriteLine(topNode.Value);
     }
 
-    Console.WriteLine("Looking for rules with overlapping information:");
-    var relevantRules = relevantRuleSet.ToArray();
+    Console.WriteLine("Looking for pairs of rules that imply node aliases:");
+    var relevantRules = relevantRuleSet.OfType<EquidistantRule>().ToArray();
     for (int i = 0; i < relevantRules.Length - 1; i++)
     {
       for (int j = i+1; j < relevantRules.Length; j++)
       {
-        var iRuleNodes = new HashSet<string>(relevantRules[i].Nodes.Select(n => n.Name));
-        var jRuleNodes = new HashSet<string>(relevantRules[j].Nodes.Select(n => n.Name));
-        iRuleNodes.IntersectWith(jRuleNodes);
-        if (iRuleNodes.Count > 1)
+        var iRuleNodes = relevantRules[i].Nodes.Select(n => n.Name).ToArray();
+        var jRuleNodes = relevantRules[j].Nodes.Select(n => n.Name).ToArray();
+        if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[1] == jRuleNodes[1])
         {
-          Console.WriteLine(relevantRules[i]);
-          Console.WriteLine(relevantRules[j]);
+          Console.WriteLine($"{iRuleNodes[2]}={jRuleNodes[2]}");
+        }
+        else if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[2] == jRuleNodes[2])
+        {
+          Console.WriteLine($"{iRuleNodes[1]}={jRuleNodes[1]}");
+        }
+        else if (iRuleNodes[1] == jRuleNodes[1] && iRuleNodes[2] == jRuleNodes[2])
+        {
+          Console.WriteLine($"{iRuleNodes[0]}={jRuleNodes[0]}");
+        }
+        else
+        {
+          Array.Reverse(jRulesNodes);
+          if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[1] == jRuleNodes[1])
+          {
+            Console.WriteLine($"{iRuleNodes[2]}={jRuleNodes[2]}");
+          }
+          else if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[2] == jRuleNodes[2])
+          {
+            Console.WriteLine($"{iRuleNodes[1]}={jRuleNodes[1]}");
+          }
+          else if (iRuleNodes[1] == jRuleNodes[1] && iRuleNodes[2] == jRuleNodes[2])
+          {
+            Console.WriteLine($"{iRuleNodes[0]}={jRuleNodes[0]}");
+          }
         }
       }
     }
