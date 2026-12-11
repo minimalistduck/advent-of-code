@@ -136,13 +136,13 @@ public static class DaySevenProgram
 
     Console.WriteLine("Looking for rules with overlapping information:");
     var relevantRules = relevantRuleSet.ToArray();
-    for (int i = 0; i < relevantRules.Count -1; i++)
+    for (int i = 0; i < relevantRules.Length - 1; i++)
     {
-      for (int j = i+1; j < relevantRules.Count; j++)
+      for (int j = i+1; j < relevantRules.Length; j++)
       {
         var iRuleNodes = new HashSet<string>(relevantRules[i].Nodes.Select(n => n.Name));
         var jRuleNodes = new HashSet<string>(relevantRules[j].Nodes.Select(n => n.Name));
-        if (iRulesNodes.IntersectWith(jRuleNodes).Count > 1)
+        if (iRuleNodes.IntersectWith(jRuleNodes).Count > 1)
         {
           Console.WriteLine(relevantRules[i]);
           Console.WriteLine(relevantRules[j]);
