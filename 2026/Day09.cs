@@ -27,11 +27,16 @@ public static class DayNineProgram
   public static void Main(string[] args)
   {
     Console.WriteLine("EXAMPLES:");
-    //SolvePartOne(ExampleOne, true);
-    //SolvePartOne(ExampleTwo, true);
+    Solve(ExampleOne);
+    Solve(ExampleTwo);
 
+    //var lines = File.ReadAllLines(args[1]).ToArray();
+    //Solve(lines);
+  }
+
+  private static void Solve(string[] lines)
+  {
     Console.WriteLine("PART ONE:");
-    var lines = File.ReadAllLines(args[1]).ToArray();
     var height = lines.Length;
     var width = lines[0].Length;
     var worklist = new List<Cell>();
