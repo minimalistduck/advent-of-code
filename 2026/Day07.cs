@@ -125,7 +125,7 @@ public static class DaySevenProgram
 
     foreach (var topNode in relevantNodes.OrderByDescending(kvp => kvp.Value.RuleCount).Take(5))
     {
-      Console.WriteLine(topNode);
+      Console.WriteLine(topNode.Value);
     }
   }
 
