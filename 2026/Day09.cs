@@ -79,6 +79,7 @@ public static class DayNineProgram
     var finalWorklist = SolvePartOne(worklist, width, height, grid, false);
 
     Console.WriteLine("PART TWO:");
+    // 8791603843 is too high!
     SolvePartTwo(finalWorklist, width, height, grid);
   }
 
@@ -107,21 +108,25 @@ public static class DayNineProgram
     var partOne = CostToPrint(width, height, grid);
     
     if (dumpFinalGrid)
-    {
-      StringBuilder gridDump = new StringBuilder();
-      for (var y = 0; y < height; y++)
-      {
-        for (var x = 0; x < width; x++)
-        {
-          gridDump.Append(grid[x,y].Content);
-        }
-        gridDump.AppendLine();
-      }
-      Console.Write(gridDump);
-    }
+      DumpGrid(width, height, grid);
+    
     Console.WriteLine(partOne);
 
     return worklist;
+  }
+
+  private static void DumpGrid(int width, int height, Cell[,] grid)
+  {
+    StringBuilder gridDump = new StringBuilder();
+    for (var y = 0; y < height; y++)
+    {
+      for (var x = 0; x < width; x++)
+      {
+        gridDump.Append(grid[x,y].Content);
+      }
+      gridDump.AppendLine();
+    }
+    Console.Write(gridDump);
   }
 
   private static long CostToPrint(int width, int height, Cell[,] grid)
@@ -149,9 +154,12 @@ public static class DayNineProgram
 
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
-    VerboseLogging = true;
+    VerboseLogging = false;
     var searcher = new Searcher(cells);
-    searcher.Found += (s, e) => { Console.WriteLine(CostToPrint(width, height, grid)); };
+    searcher.Found += (s, e) => {
+      DumpGrid(width, height, grid);
+      Console.WriteLine(CostToPrint(width, height, grid));
+    };
     try
     {
       searcher.Search();
