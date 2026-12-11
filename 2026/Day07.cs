@@ -113,8 +113,8 @@ public static class DaySevenProgram
       if (counter > 100_000)
         throw new InvalidOperationException("Looks like we're not achieving resolution");
     }
-    var shovelLocation = nodes[target].TryResolve().Value;
-    Console.WriteLine($"{target} is at {shovelLocation}.");
+    var targetLocation = nodes[target].TryResolve().Value;
+    Console.WriteLine($"{target} is at {targetLocation}.");
   }
 
   private class Node(string name)
