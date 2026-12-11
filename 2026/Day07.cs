@@ -119,13 +119,35 @@ public static class DaySevenProgram
 
   private static void ExtendedDiagnosis(IEnumerable<string> remaining, Dictionary<string, Node> nodes)
   {
+    var relevantRuleSet = new HashSet<Rule>();
+    
     var relevantNodes = new Dictionary<string, Node>();
     foreach (var r in remaining)
-      relevantNodes[r] = nodes[r];
+    {
+      var node = nodes[r];
+      relevantNodes[r] = node;
+      relevantRuleSet.UnionWith(node.Rules);
+    }
 
     foreach (var topNode in relevantNodes.OrderByDescending(kvp => kvp.Value.RuleCount).Take(5))
     {
       Console.WriteLine(topNode.Value);
+    }
+
+    Console.WriteLine("Looking for rules with overlapping information:");
+    var relevantRules = relevantRuleSet.ToArray();
+    for (int i = 0; i < relevantRules.Count -1; i++)
+    {
+      for (int j = i+1; j < relevantRules.Count; j++)
+      {
+        var iRuleNodes = new HashSet<string>(relevantRules[i].Nodes.Select(n => n.Name));
+        var jRuleNodes = new HashSet<string>(relevantRules[j].Nodes.Select(n => n.Name));
+        if (iRulesNodes.IntersectWith(jRuleNodes).Count > 1)
+        {
+          Console.WriteLine(relevantRules[i]);
+          Console.WriteLine(relevantRules[j]);
+        }
+      }
     }
   }
 
@@ -169,6 +191,8 @@ public static class DaySevenProgram
     }
 
     public bool IsResolved => _location.HasValue;
+
+    public IEnumerable<Rule> Rules => _related;
 
     public int RuleCount => _related.Count;
 
