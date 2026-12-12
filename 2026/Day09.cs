@@ -316,7 +316,7 @@ public static class DayNineProgram
       {
         for (var q = 0; q < queues.Length; q++)
         {
-          result.Append((queues[q].Length > i) ? queues[q][i] : ' ';
+          result.Append((queues[q].Length > i) ? queues[q][i] : ' ');
         }
         result.AppendLine();
       }
