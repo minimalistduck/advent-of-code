@@ -289,6 +289,13 @@ public static class DayNineProgram
     public List<char> GetPossibleFillers(bool includeEvenIfCreatesCycle)
     {
       var result = new List<char>(4);
+
+      if (VerboseLogging)
+      {
+        Console.WriteLine($" {_adjacentCells[1].Content}");
+        Console.WriteLine($"{_adjacentCells[0].Content}O{_adjacentCells[2].Content}");
+        Console.WriteLine($" {_adjacentCells[3].Content}");
+      }
       
       var info = GetDirectionInfo();
       if (info.Count(c => c == '-') >= 3)
@@ -296,7 +303,7 @@ public static class DayNineProgram
 
       foreach (var kvp in Fillers)
       {
-        if (CanAccept(info, kvp.Key))
+        if (CanAccept(info, kvp.Key)) // logs info
         {
           if (includeEvenIfCreatesCycle || !CreatesCycle(kvp.Value))
           {
@@ -338,7 +345,7 @@ public static class DayNineProgram
       if (VerboseLogging)
       {
         var pStr = new string(pattern);
-        Console.Write($"Does {exact} match {pStr}? ");
+        Console.Write($"Does '{exact}' match '{pStr}' ? ");
       }
       for (int d = 0; d < Directions; d++)
       {
