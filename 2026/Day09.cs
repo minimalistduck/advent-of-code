@@ -160,191 +160,13 @@ public static class DayNineProgram
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
     VerboseLogging = true;
-    var searcher = new Searcher(cells);
-    searcher.Found += (s, e) => {
+    var searcher = new CombinatorialPathExplorer(cells);
+    searcher.FullPathFound += (s, e) => {
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
-    searcher.FoundAmbiguous += (s, e) => {
-      var possStr = new string(e.Possibles);
-      Console.WriteLine($"Found that cell marked O could take any of {possStr}. This shouldn't be possible.");
-      DumpGrid(width, height, grid);
-    };
-    try
-    {
-      searcher.Search();
-    }
-    catch (InvalidOperationException)
-    {
-      Console.WriteLine(searcher.GetSearchLog());
-      throw;
-    }
-  }
-
-  private class AmbiguousEventArgs(List<char> possibles)
-  {
-    public char[] Possibles => possibles.ToArray();
-  }
-
-  private class Searcher
-  {
-    private readonly Cell[] _cellsToFill;
-    private Queue<char>[] _unexplored;
-    private char[] _exploring;
-    private int _exploringLength;
-    private StringBuilder _searchLog;
-    
-    public Searcher(IEnumerable<Cell> unfilledCells)
-    {
-      _cellsToFill = unfilledCells.ToArray();
-      _unexplored = new Queue<char>[_cellsToFill.Length];
-      for (int i = 0; i < _cellsToFill.Length; i++)
-      {
-        _unexplored[i] = new Queue<char>();
-      }
-      _exploring = Enumerable.Repeat('.', _cellsToFill.Length).ToArray();
-      _exploringLength = 0;
-
-      _searchLog = new StringBuilder();
-    }
-
-    public event EventHandler Found;
-
-    public event EventHandler<AmbiguousEventArgs> FoundAmbiguous;
-
-    public bool TryMoveNext()
-    {
-      if (_exploringLength == _cellsToFill.Length)
-        return false;
-      
-      var possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
-      if (!possibles.Any())
-      {
-        _searchLog.Append("nX");
-        return false;
-      }
-
-      _exploring[_exploringLength] = possibles[0];
-      _cellsToFill[_exploringLength].UpdateContent(possibles[0]);
-
-      if (_unexplored[_exploringLength].Any())
-      {
-        throw new InvalidOperationException($"The unexplored queue at position {_exploringLength} is not empty");
-      }
-      
-      for (int p = 1; p < possibles.Count; p++)
-      {
-        _unexplored[_exploringLength].Enqueue(possibles[p]);
-      }
-
-      //if (VerboseLogging)
-      //{
-      //  var log = new string(_exploring.Take(_exploringLength).ToArray());
-      //  Console.WriteLine(log);
-      //  if (_searchLog.Length > 5000)
-      //    VerboseLogging = false;
-      //}
-
-      if (_exploringLength == _cellsToFill.Length)
-      {
-        if (possibles.Count > 1)
-        {
-          var oldContent = _cellsToFill[_exploringLength].Content;
-          _cellsToFill[_exploringLength].UpdateContent('O');
-          FoundAmbiguous.Invoke(this, new AmbiguousEventArgs(possibles));
-          _cellsToFill[_exploringLength].UpdateContent(oldContent);
-          //throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
-        }
-        else
-        {
-          Found.Invoke(this, EventArgs.Empty);
-        }
-      }
-
-      if (VerboseLogging)
-        _searchLog.Append("nY");
-      
-      _exploringLength++;
-      return true;
-    }
-
-    public bool TryMoveSideways()
-    {
-      if (!_unexplored[_exploringLength].Any())
-      {
-        if (VerboseLogging)
-          _searchLog.Append("sX");
-        return false;
-      }
-
-      var newChar = _unexplored[_exploringLength].Dequeue();
-      _exploring[_exploringLength] = newChar;
-      _cellsToFill[_exploringLength].UpdateContent(newChar);
-
-      if (VerboseLogging)
-        _searchLog.Append("sY");
-      return true;
-    }
-
-    public void Backtrack()
-    {
-      // I don't **think** we need to reset the character at _exploringLength
-      _exploringLength--;
-
-      if (TryMoveSideways())
-      {
-        _exploringLength++;
-      }
-      else
-      {
-        _exploring[_exploringLength] = '.';
-        _cellsToFill[_exploringLength].UpdateContent('.');
-        if (VerboseLogging)
-          _searchLog.Append("b");
-      }
-    }
-
-    public string SnapshotOfState()
-    {
-      var result = new StringBuilder();
-      result.AppendLine(new string(_exploring));
-      result.Append(new string(' ', _exploringLength-1));
-      result.AppendLine("^");
-
-      var queues = _unexplored.Select(q => q.ToArray()).ToArray();
-      for (var i = 0; i < 6; i++)
-      {
-        for (var q = 0; q < queues.Length; q++)
-        {
-          result.Append((queues[q].Length > i) ? queues[q][i] : ' ');
-        }
-        result.AppendLine();
-      }
-      return result.ToString();
-    }
-
-    public void Search()
-    {
-      var stepCounter = 0L;
-      do
-      {
-        stepCounter++;
-        if (!TryMoveNext())
-        {
-          Backtrack();
-        }
-
-        if (VerboseLogging && stepCounter % 1000L == 0)
-        {
-          Console.WriteLine(SnapshotOfState());
-        }
-      } while (_exploringLength != 0);
-    }
-
-    public string GetSearchLog()
-    {
-      return _searchLog.ToString();
-    }
+    while (searcher.MoveNext())
+    {}
   }
 
   private class Cell
@@ -481,5 +303,73 @@ public static class DayNineProgram
       }
       return true;
     }
+  }
+  
+  private class CombinatorialPathExplorer
+  {
+    private Cell[] _cellsToExplore;
+    private Stack<Alternative> _unexploredAlternatives = new Stack<Alternative>();
+    private int _currentPosition;
+    
+    public CombinatorialPathExplorer(IEnumerable<Cell> cells)
+    {
+      _cellsToExplore = cells.ToArray();
+      _currentPosition = -1;
+    }
+    
+    public event EventHandler FullPathFound;
+  
+    public bool MoveNext()
+    {
+      if (GoFurtherIfPossible())
+      {
+        return true;
+      }
+      if (_unexploredAlternatives.Count == 0)
+      {
+        return false;
+      }
+      MoveTo(_unexploredAlternatives.Pop());
+      return true;
+    }
+    
+    private bool GoFurtherIfPossible()
+    {
+      var potentialNextPosition = _currentPosition + 1;
+      if (potentialNextPosition > _cells.Length)
+      {
+        FullPathFound.Invoke(this, EventArgs.Empty);
+        return false;
+      }
+  
+      var possibles = // copy from before
+      if (possibles.Length == 0)
+        return false;
+        
+      _cells[potentialNextPosition].UpdateContent(possibles[0]);
+      for (var a = 1; a < possibles.Length; a++)
+      {
+        _unexploredAlternatives.Push(new Alternative(potentialNextPosition, possibles[a]));
+      }
+  
+      _currentPosition = potentialNextPosition;
+    }
+    
+    private bool MoveTo(Alternative a)
+    {
+      for (int toClear = _currentPosition; toClear > a.Position; toClear--)
+      {
+        _cells[toClear].UpdateContent('.'); 
+      }
+      _cells[a.Position] = a.CharToTry;
+  
+      _currentPosition = a.Position;
+    }
+  }
+  
+  private class Alternative(int position, char charToTry)
+  {
+    public int Position => position;
+    public char CharToTry => charToTry;
   }
 }
