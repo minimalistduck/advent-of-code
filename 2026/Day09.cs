@@ -336,17 +336,17 @@ public static class DayNineProgram
     private bool GoFurtherIfPossible()
     {
       var potentialNextPosition = _currentPosition + 1;
-      if (potentialNextPosition > _cells.Length)
+      if (potentialNextPosition > _cellsToExplore.Length)
       {
         FullPathFound.Invoke(this, EventArgs.Empty);
         return false;
       }
   
-      var possibles = _cells[potentialNextPosition].GetPossibleFillers();
+      var possibles = _cellsToExplore[potentialNextPosition].GetPossibleFillers();
       if (possibles.Count == 0)
         return false;
         
-      _cells[potentialNextPosition].UpdateContent(possibles[0]);
+      _cellsToExplore[potentialNextPosition].UpdateContent(possibles[0]);
       for (var a = 1; a < possibles.Count; a++)
       {
         _unexploredAlternatives.Push(new Alternative(potentialNextPosition, possibles[a]));
@@ -356,7 +356,7 @@ public static class DayNineProgram
       return true;
     }
     
-    private bool MoveTo(Alternative a)
+    private void MoveTo(Alternative a)
     {
       for (int toClear = _currentPosition; toClear > a.Position; toClear--)
       {
