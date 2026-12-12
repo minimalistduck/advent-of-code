@@ -26,12 +26,12 @@ public static class DayNineProgram
   
   public static void Main(string[] args)
   {
-    Console.WriteLine("EXAMPLES:");
-    Solve(ExampleOne);
-    Solve(ExampleTwo);
+    //Console.WriteLine("EXAMPLES:");
+    //Solve(ExampleOne);
+    //Solve(ExampleTwo);
 
-    //var lines = File.ReadAllLines(args[1]).ToArray();
-    //Solve(lines);
+    var lines = File.ReadAllLines(args[1]).ToArray();
+    Solve(lines);
   }
 
   private static void Solve(string[] lines)
