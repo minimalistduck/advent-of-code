@@ -336,7 +336,7 @@ public static class DayNineProgram
     private bool GoFurtherIfPossible()
     {
       var potentialNextPosition = _currentPosition + 1;
-      if (potentialNextPosition > _cellsToExplore.Length)
+      if (potentialNextPosition >= _cellsToExplore.Length)
       {
         FullPathFound.Invoke(this, EventArgs.Empty);
         return false;
