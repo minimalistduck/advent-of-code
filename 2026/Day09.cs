@@ -214,6 +214,9 @@ public static class DayNineProgram
 
     public bool TryMoveNext()
     {
+      if (_exploringLength == _cellsToFill.Length)
+        return false;
+      
       var possibles = _cellsToFill[_exploringLength].GetPossibleFillers();
       if (!possibles.Any())
       {
@@ -234,7 +237,6 @@ public static class DayNineProgram
         _unexplored[_exploringLength].Enqueue(possibles[p]);
       }
 
-      _exploringLength++;
       if (VerboseLogging)
       {
         var log = new string(_exploring.Take(_exploringLength).ToArray());
@@ -247,9 +249,10 @@ public static class DayNineProgram
       {
         if (possibles.Count > 1)
         {
+          var oldContent = _cellsToFill[_exploringLength].Content;
           _cellsToFill[_exploringLength].UpdateContent('O');
-          FoundAmbiguous(this, new AmbiguousEventArgs(possibles));
-          _cellsToFill[_exploringLength].UpdateContent(_exploring[_exploringLength]);
+          FoundAmbiguous.Invoke(this, new AmbiguousEventArgs(possibles));
+          _cellsToFill[_exploringLength].UpdateContent(oldContent);
           //throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
         }
         else
@@ -261,6 +264,7 @@ public static class DayNineProgram
       if (VerboseLogging)
         _searchLog.Append("nY");
       
+      _exploringLength++;
       return true;
     }
 
