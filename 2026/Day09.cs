@@ -325,6 +325,9 @@ public static class DayNineProgram
 
         cell = next.C;
         entryDirection = OppositeDirection[next.D];
+
+        if (VerboseLogging)
+          Console.WriteLine($"Entered {cell.Content} from direction {entryDirection}");
       }
       
       return false;
@@ -340,8 +343,8 @@ public static class DayNineProgram
       return true;
     }
 
-    // Returns the cell that we exit to, if we enter from entryDirection
-    public (Cell C, int D) PassThrough(int entryDirection)
+    // Returns the cell that we exit to, if we enter from entryDirection, and our exit direction
+    private (Cell C, int D) PassThrough(int entryDirection)
     {
       if (!ConnectedDirections.ContainsKey(_content))
         throw new InvalidOperationException($"Can only pass through a cell that connects other cells. This one has '{_content}' as its content.");
@@ -351,7 +354,7 @@ public static class DayNineProgram
       {
         var opp = OppositeDirection[entryDirection];
         var exits = string.Join(",", exitDirections);
-        Console.WriteLine($"PROBLEM: entered {_content} in direction {entryDirection} (opposite {opp} but the exit directions are {exits}");
+        Console.WriteLine($"PROBLEM: entered {_content} in direction {entryDirection} (opposite {opp}) but the exit directions are {exits}");
       }
       var exitDirection = exitDirections.Single();
       return (_adjacentCells[exitDirection], exitDirection);
