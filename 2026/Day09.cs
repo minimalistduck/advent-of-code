@@ -362,7 +362,7 @@ public static class DayNineProgram
       {
         _cellsToExplore[toClear].UpdateContent('.'); 
       }
-      _cellsToExplore[a.Position] = a.CharToTry;
+      _cellsToExplore[a.Position].UpdateContent(a.CharToTry);
   
       _currentPosition = a.Position;
     }
