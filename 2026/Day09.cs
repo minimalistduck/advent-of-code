@@ -327,7 +327,7 @@ public static class DayNineProgram
       {
         var next = cell.PassThrough(entrySide);
         // ... or we've come full cycle
-        if (next.C == this)
+        if (next.Cell == this)
         {
           return true;
         }
