@@ -159,7 +159,7 @@ public static class DayNineProgram
 
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
-    VerboseLogging = false;
+    VerboseLogging = true;
     var searcher = new Searcher(cells);
     searcher.Found += (s, e) => {
       DumpGrid(width, height, grid);
@@ -304,13 +304,38 @@ public static class DayNineProgram
       }
     }
 
+    public string SnapshotOfState()
+    {
+      var result = new StringBuilder();
+      result.AppendLine(new string(_exploring));
+      result.Append(new string(' ', _exploringLength-1));
+      result.AppendLine('^');
+
+      var queues = _unexplored.Select(q => q.ToArray()).ToArray();
+      for (var i = 0; i < 6; i++)
+      {
+        for (var q = 0; q < queues.Length; q++)
+        {
+          result.Append((queues[q].Length > i) ? queues[q][i] : ' ';
+        }
+        result.AppendLine();
+      }
+    }
+
     public void Search()
     {
+      var stepCounter = 0L;
       do
       {
+        stepCounter++;
         if (!TryMoveNext())
         {
           Backtrack();
+        }
+
+        if (VerboseLogging && stepCounter % 1000L == 0)
+        {
+          Console.WriteLine(SnapshotOfState());
         }
       } while (_exploringLength != 0);
     }
