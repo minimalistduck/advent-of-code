@@ -165,6 +165,7 @@ public static class DayNineProgram
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
+    searcher.WentFurther += (s, e) => { DumpGrid(width, height, grid); }
     try
     {
       while (searcher.MoveNext())
@@ -418,11 +419,14 @@ public static class DayNineProgram
     }
     
     public event EventHandler FullPathFound;
+
+    public event EventHandler WentFurther;
   
     public bool MoveNext()
     {
       if (GoFurtherIfPossible())
       {
+        WentFurther.Invoke(this, EventArgs.Empty);
         return true;
       }
       if (_unexploredAlternatives.Count == 0)
