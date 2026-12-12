@@ -361,8 +361,7 @@ public static class DayNineProgram
         Console.Write($"Does '{exact}' match '{pStr}' ? ");
       }
 
-      var starCountInPattern = pattern.Count(c => c=='*');
-      if (starCountInPattern > 2)
+      if (pattern.Count(c => c=='*') > 2)
       {
         if (VerboseLogging)
           Console.WriteLine("No matches are possible");
@@ -377,10 +376,10 @@ public static class DayNineProgram
             Console.WriteLine("Not a match");
           return false;
         }
-        if (starCountInPattern == 2 && pattern[d] == '*' && exact[d] != '*')
+        if (pattern[d] == '*' && exact[d] != '*')
         {
           if (VerboseLogging)
-            Console.WriteLine("No - exact match needed");
+            Console.WriteLine("No - required connector not connected");
           return false;
         }
       }
