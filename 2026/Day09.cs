@@ -347,7 +347,12 @@ public static class DayNineProgram
         throw new InvalidOperationException($"Can only pass through a cell that connects other cells. This one has '{_content}' as its content.");
 
       var exitDirections = new HashSet<int>(ConnectedDirections[_content]);
-      exitDirections.Remove(OppositeDirection[entryDirection]);
+      if (!exitDirections.Remove(OppositeDirection[entryDirection]))
+      {
+        var opp = OppositeDirection[entryDirection];
+        var exits = string.Join(",", exitDirections);
+        Console.WriteLine($"PROBLEM: entered {_content} in direction {entryDirection} (opposite {opp} but the exit directions are {exits}");
+      }
       var exitDirection = exitDirections.Single();
       return (_adjacentCells[exitDirection], exitDirection);
     }
