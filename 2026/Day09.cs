@@ -286,7 +286,7 @@ public static class DayNineProgram
       _adjacentCells[3] = other;
     }
 
-    public List<char> GetPossibleFillers()
+    public List<char> GetPossibleFillers(bool includeEvenIfCreatesCycle)
     {
       var result = new List<char>(4);
       
@@ -298,10 +298,41 @@ public static class DayNineProgram
       {
         if (CanAccept(info, kvp.Key))
         {
-          result.Add(kvp.Value);
+          if (includeEvenIfCreatesCycle || !CreatesCycle(kvp.Value))
+          {
+            result.Add(kvp.Value);
+          }
         }
       }
       return result;
+    }
+
+    private bool CreatesCycle(char possibleFiller)
+    {
+      // Fake an entry direction ...
+      var entryDirection = OppositeDirection[ConnectedDirections[potentialFiller][0]];
+      // ... into this cell
+      var cell = this;
+
+      // Repeatedly pass through cells ...
+      while (true)
+      {
+        var next = cell.PassThrough(cell, entryDirection);
+        // ... until we find an end ...
+        if (next.C.Content == '.')
+        {
+          return false;
+        }
+        // ... or until we've come full cycle
+        if (next.C == this)
+        {
+          return true;
+        }
+
+        // If neither of the above, keep going
+        cell = next.C;
+        entryDirection = OppositeDirection[next.D];
+      }
     }
 
     private static bool CanAccept(char[] pattern, string exact)
@@ -315,14 +346,15 @@ public static class DayNineProgram
     }
 
     // Returns the cell that we exit to, if we enter from entryDirection
-    public Cell PassThrough(int entryDirection)
+    public (Cell C, int D) PassThrough(int entryDirection)
     {
       if (!ConnectedDirections.ContainsKey(_content))
         throw new InvalidOperationException($"Can only pass through a cell that connects other cells. This one has '{_content}' as its content.");
 
       var exitDirections = new HashSet<int>(ConnectedDirections[_content]);
       exitDirections.Remove(OppositeDirection[entryDirection]);
-      return _adjacentCells[exitDirections.Single()];
+      var exitDirection = exitDirections.Single();
+      return (_adjacentCells[exitDirection], exitDirection);
     }
   }
   
@@ -362,8 +394,9 @@ public static class DayNineProgram
         FullPathFound.Invoke(this, EventArgs.Empty);
         return false;
       }
-  
-      var possibles = _cellsToExplore[potentialNextPosition].GetPossibleFillers();
+
+      var allowLoop = potentialNextPosition == _cellsToExplore.Length - 1;
+      var possibles = _cellsToExplore[potentialNextPosition].GetPossibleFillers(allowLoop);
       if (possibles.Count == 0)
         return false;
         
