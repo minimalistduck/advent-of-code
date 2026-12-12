@@ -303,6 +303,8 @@ public static class DayNineProgram
 
       foreach (var kvp in Fillers)
       {
+        if (VerboseLogging)
+          Console.WriteLine($"Does {kvp.Value} fit, and would it create a cycle?");
         if (CanAccept(info, kvp.Key)) // logs info
         {
           if (includeEvenIfCreatesCycle || !CreatesCycle(kvp.Value))
