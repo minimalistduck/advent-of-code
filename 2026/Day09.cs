@@ -360,9 +360,9 @@ public static class DayNineProgram
     {
       for (int toClear = _currentPosition; toClear > a.Position; toClear--)
       {
-        _cells[toClear].UpdateContent('.'); 
+        _cellsToExplore[toClear].UpdateContent('.'); 
       }
-      _cells[a.Position] = a.CharToTry;
+      _cellsToExplore[a.Position] = a.CharToTry;
   
       _currentPosition = a.Position;
     }
