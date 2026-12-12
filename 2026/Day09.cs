@@ -335,11 +335,22 @@ public static class DayNineProgram
 
     private static bool CanAccept(char[] pattern, string exact)
     {
+      if (VerboseLogging)
+      {
+        var pStr = new string(pattern);
+        Console.Write($"Does {exact} match {pStr}? ");
+      }
       for (int d = 0; d < Directions; d++)
       {
         if (exact[d] == '*' && pattern[d] == '-')
+        {
+          if (VerboseLogging)
+            Console.WriteLine("No");
           return false;
+        }
       }
+      if (VerboseLogging)
+        Console.WriteLine("Yes");
       return true;
     }
 
