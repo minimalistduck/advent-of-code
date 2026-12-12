@@ -342,17 +342,18 @@ public static class DayNineProgram
         return false;
       }
   
-      var possibles = // copy from before
-      if (possibles.Length == 0)
+      var possibles = _cells[potentialNextPosition].GetPossibleFillers();
+      if (possibles.Count == 0)
         return false;
         
       _cells[potentialNextPosition].UpdateContent(possibles[0]);
-      for (var a = 1; a < possibles.Length; a++)
+      for (var a = 1; a < possibles.Count; a++)
       {
         _unexploredAlternatives.Push(new Alternative(potentialNextPosition, possibles[a]));
       }
   
       _currentPosition = potentialNextPosition;
+      return true;
     }
     
     private bool MoveTo(Alternative a)
