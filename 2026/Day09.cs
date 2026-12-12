@@ -310,14 +310,14 @@ public static class DayNineProgram
     private bool CreatesCycle(char possibleFiller)
     {
       // Fake an entry direction ...
-      var entryDirection = OppositeDirection[ConnectedDirections[potentialFiller][0]];
+      var entryDirection = OppositeDirection[ConnectedDirections[possibleFiller][0]];
       // ... into this cell
       var cell = this;
 
       // Repeatedly pass through cells ...
       while (true)
       {
-        var next = cell.PassThrough(cell, entryDirection);
+        var next = cell.PassThrough(entryDirection);
         // ... until we find an end ...
         if (next.C.Content == '.')
         {
