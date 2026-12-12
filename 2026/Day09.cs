@@ -309,7 +309,7 @@ public static class DayNineProgram
       var result = new StringBuilder();
       result.AppendLine(new string(_exploring));
       result.Append(new string(' ', _exploringLength-1));
-      result.AppendLine('^');
+      result.AppendLine("^");
 
       var queues = _unexplored.Select(q => q.ToArray()).ToArray();
       for (var i = 0; i < 6; i++)
@@ -320,6 +320,7 @@ public static class DayNineProgram
         }
         result.AppendLine();
       }
+      return result.ToString();
     }
 
     public void Search()
