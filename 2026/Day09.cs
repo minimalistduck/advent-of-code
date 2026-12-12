@@ -318,25 +318,25 @@ public static class DayNineProgram
 
     private bool CreatesCycle(char possibleFiller)
     {
-      var anyExitDirection = ConnectedDirections[possibleFiller][0];
-      var cell = _adjacentCells[anyExitDirection];
+      var anyExitSide = ConnectedDirections[possibleFiller][0];
+      var cell = _adjacentCells[anyExitSide];
 
-      var entryDirection = OppositeDirection[anyExitDirection];
+      var entrySide = OppositeDirection[anyExitSide];
       // Repeatedly pass through cells until either we've reached an end ...
       while (cell.Content != '.') 
       {
-        var next = cell.PassThrough(entryDirection);
+        var next = cell.PassThrough(entrySide);
         // ... or we've come full cycle
         if (next.C == this)
         {
           return true;
         }
 
-        cell = next.C;
-        entryDirection = OppositeDirection[next.D];
+        cell = next.Cell;
+        entrySide = OppositeDirection[next.ExitSide];
 
         if (VerboseLogging)
-          Console.WriteLine($"Entered {cell.Content} from direction {entryDirection}");
+          Console.WriteLine($"Entered {cell.Content} from direction {entrySide}");
       }
       
       return false;
@@ -363,21 +363,20 @@ public static class DayNineProgram
       return true;
     }
 
-    // Returns the cell that we exit to, if we enter from entryDirection, and our exit direction
-    private (Cell C, int D) PassThrough(int entryDirection)
+    // Returns the cell that we exit to, if we enter from entrySide, and our exit side
+    private (Cell Cell, int ExitSide) PassThrough(int entrySide)
     {
       if (!ConnectedDirections.ContainsKey(_content))
         throw new InvalidOperationException($"Can only pass through a cell that connects other cells. This one has '{_content}' as its content.");
 
       var exitDirections = new HashSet<int>(ConnectedDirections[_content]);
-      if (!exitDirections.Remove(OppositeDirection[entryDirection]))
+      if (!exitDirections.Remove(entrySide))
       {
-        var opp = OppositeDirection[entryDirection];
         var exits = string.Join(",", exitDirections);
-        Console.WriteLine($"PROBLEM: entered {_content} in direction {entryDirection} (opposite {opp}) but the exit directions are {exits}");
+        Console.WriteLine($"PROBLEM: entered {_content} on side {entrySide} but the exit directions are {exits}");
       }
-      var exitDirection = exitDirections.Single();
-      return (_adjacentCells[exitDirection], exitDirection);
+      var exitSide = exitDirections.Single();
+      return (_adjacentCells[exitSide], exitSide);
     }
   }
   
