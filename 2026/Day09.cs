@@ -165,8 +165,16 @@ public static class DayNineProgram
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
-    while (searcher.MoveNext())
-    {}
+    try
+    {
+      while (searcher.MoveNext())
+      {}
+    }
+    catch (Exception)
+    {
+      DumpGrid(width, height, grid);
+      throw;
+    }
   }
 
   private class Cell
