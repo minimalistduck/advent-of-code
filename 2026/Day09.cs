@@ -165,7 +165,7 @@ public static class DayNineProgram
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
-    searcher.WentFurther += (s, e) => { DumpGrid(width, height, grid); }
+    searcher.WentFurther += (s, e) => { DumpGrid(width, height, grid); };
     try
     {
       while (searcher.MoveNext())
