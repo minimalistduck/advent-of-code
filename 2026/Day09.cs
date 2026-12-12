@@ -237,13 +237,13 @@ public static class DayNineProgram
         _unexplored[_exploringLength].Enqueue(possibles[p]);
       }
 
-      if (VerboseLogging)
-      {
-        var log = new string(_exploring.Take(_exploringLength).ToArray());
-        Console.WriteLine(log);
-        if (_searchLog.Length > 5000)
-          VerboseLogging = false;
-      }
+      //if (VerboseLogging)
+      //{
+      //  var log = new string(_exploring.Take(_exploringLength).ToArray());
+      //  Console.WriteLine(log);
+      //  if (_searchLog.Length > 5000)
+      //    VerboseLogging = false;
+      //}
 
       if (_exploringLength == _cellsToFill.Length)
       {
