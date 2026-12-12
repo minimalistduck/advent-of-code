@@ -159,13 +159,13 @@ public static class DayNineProgram
 
   private static void SolvePartTwo(List<Cell> cells, int width, int height, Cell[,] grid)
   {
-    VerboseLogging = true;
+    //VerboseLogging = true;
     var searcher = new CombinatorialPathExplorer(cells);
     searcher.FullPathFound += (s, e) => {
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
-    searcher.WentFurther += (s, e) => { DumpGrid(width, height, grid); };
+    //searcher.WentFurther += (s, e) => { DumpGrid(width, height, grid); };
     try
     {
       while (searcher.MoveNext())
@@ -425,7 +425,7 @@ public static class DayNineProgram
     {
       if (GoFurtherIfPossible())
       {
-        WentFurther.Invoke(this, EventArgs.Empty);
+        WentFurther?.Invoke(this, EventArgs.Empty);
         return true;
       }
       if (_unexploredAlternatives.Count == 0)
