@@ -165,6 +165,11 @@ public static class DayNineProgram
       DumpGrid(width, height, grid);
       Console.WriteLine(CostToPrint(width, height, grid));
     };
+    searcher.FoundAmbiguous += (s, e) => {
+      var possStr = new string(e.Possibles);
+      Console.WriteLine($"Found that cell marked O could take any of {possStr}. This shouldn't be possible.");
+      DumpGrid(width, height, grid);
+    };
     try
     {
       searcher.Search();
@@ -174,6 +179,11 @@ public static class DayNineProgram
       Console.WriteLine(searcher.GetSearchLog());
       throw;
     }
+  }
+
+  private class AmbiguousEventArgs(List<char> possibles)
+  {
+    public char[] Possibles => possibles.ToArray();
   }
 
   private class Searcher
@@ -199,6 +209,8 @@ public static class DayNineProgram
     }
 
     public event EventHandler Found;
+
+    public event EventHandler<AmbiguousEventArgs> FoundAmbiguous;
 
     public bool TryMoveNext()
     {
@@ -234,8 +246,16 @@ public static class DayNineProgram
       if (_exploringLength == _cellsToFill.Length)
       {
         if (possibles.Count > 1)
-          throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
-        Found.Invoke(this, EventArgs.Empty);
+        {
+          _cellsToFill[_exploringLength].UpdateContent('O');
+          FoundAmbiguous(this, new AmbiguousEventArgs(possibles));
+          _cellsToFill[_exploringLength].UpdateContent(_exploring[_exploringLength]);
+          //throw new InvalidOperationException("The last cell had multiple possible fillers. How can that be?");
+        }
+        else
+        {
+          Found.Invoke(this, EventArgs.Empty);
+        }
       }
 
       if (VerboseLogging)
