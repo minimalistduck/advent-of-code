@@ -175,6 +175,8 @@ public static class DayNineProgram
     private char _content;
     private readonly Cell[] _adjacentCells = new Cell[Directions];
     private static readonly Dictionary<string,char> Fillers = new();
+    private static readonly Dictionary<char,int[]> ConnectedDirections = new();
+    private static readonly int[] OppositeDirection = [2,3,0,1];
   
     static Cell()
     {
@@ -184,6 +186,14 @@ public static class DayNineProgram
       Fillers["-**-"] = 'L';
       Fillers["-*-*"] = '|';
       Fillers["--**"] = 'F';
+      foreach (var kvp in Fillers)
+      {
+        List<int> dirs = new List<int>(2);
+        for (int d = 0; d < Directions; d++)
+          if (kvp.Key[d] == '*')
+            dirs.Add(d);
+        ConnectedDirections.Add(kvp.Value, dirs.ToArray());
+      }
     }
     
     public Cell(char content)
@@ -302,6 +312,17 @@ public static class DayNineProgram
           return false;
       }
       return true;
+    }
+
+    // Returns the cell that we exit to, if we enter from entryDirection
+    public Cell PassThrough(int entryDirection)
+    {
+      if (!ConnectedDirections.ContainsKey(_content))
+        throw new InvalidOperationException($"Can only pass through a cell that connects other cells. This one has '{_content}' as its content.");
+
+      var exitDirections = new HashSet<int>(ConnectedDirections[_content]);
+      exitDirections.Remove(OppositeDirection[entryDirection]);
+      return _adjacentCells[exitDirections.Single()];
     }
   }
   
