@@ -329,6 +329,8 @@ public static class DayNineProgram
         // ... or we've come full cycle
         if (next.Cell == this)
         {
+          if (VerboseLogging)
+            Console.WriteLine("Cycle detected");
           return true;
         }
 
