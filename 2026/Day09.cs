@@ -359,12 +359,27 @@ public static class DayNineProgram
         var pStr = new string(pattern);
         Console.Write($"Does '{exact}' match '{pStr}' ? ");
       }
+
+      var starCountInPattern = pattern.Count(c => c=='*');
+      if (starCountInPattern > 2)
+      {
+        if (VerboseLogging)
+          Console.WriteLine("No matches are possible");
+        return false;
+      }
+
       for (int d = 0; d < Directions; d++)
       {
         if (exact[d] == '*' && pattern[d] == '-')
         {
           if (VerboseLogging)
-            Console.WriteLine("No");
+            Console.WriteLine("Not a match");
+          return false;
+        }
+        if (starCountInPattern == 2 && pattern[d] == '*' && exact[d] != '*')
+        {
+          if (VerboseLogging)
+            Console.WriteLine("No - exact match needed");
           return false;
         }
       }
