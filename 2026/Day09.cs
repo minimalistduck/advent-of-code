@@ -314,25 +314,23 @@ public static class DayNineProgram
       // ... into this cell
       var cell = this;
 
-      // Repeatedly pass through cells ...
-      while (true)
+      // Repeatedly pass through cells until ...
+      do 
       {
         var next = cell.PassThrough(entryDirection);
-        // ... until we find an end ...
-        if (next.C.Content == '.')
-        {
-          return false;
-        }
-        // ... or until we've come full cycle
+        // ... either we've come full cycle ...
         if (next.C == this)
         {
           return true;
         }
 
-        // If neither of the above, keep going
         cell = next.C;
         entryDirection = OppositeDirection[next.D];
       }
+      // ... or we've reached an end
+      while (cell.Content != '.');
+      
+      return false;
     }
 
     private static bool CanAccept(char[] pattern, string exact)
