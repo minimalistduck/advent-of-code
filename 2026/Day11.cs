@@ -27,6 +27,21 @@ public static class DayElevenProgram
 
   private static void SolvePartTwo()
   {
+    // Initialise a worklist with Segment.Full.
+    // For each rule:
+    //   initialise an empty newWorklist
+    //   for each segment in worklist:
+    //     if Rule.Condition is not null, Split each Segment
+    //     add the following to newWorklist:
+    //       * the result of applying Rule to each SplitSegment that Matched
+    //       * each Segment from a SplitSegment that !Matched
+    //   worklist := newWorklist
+    // var partTwo = worklist.Where(seg => seg.Contains(2026) == Relation.XInSegment).Sum(seg.Count);
+    throw new NotImplementedException();
+  }
+
+  private static void SolvePartTwo_Old()
+  {
     var partTwo = 0L;
     var searcher = new CombinatorialPathExplorer(_rules, 2026L);
     var solutionTracker = new SolutionTracker();
@@ -308,12 +323,53 @@ public static class DayElevenProgram
   
   private class Condition
   {
-    private static Dictionary<string,Func<long, long, bool>> Operations = new();
+    private static readonly Dictionary<string, Func<Segment, long, IEnumerable<SplitSegment>>> SplitStrategy = new();
     
     static Condition()
     {
-      Operations[">"] = (a, b) => a > b;
-      Operations["<"] = (a, b) => a < b;      
+      SplitStrategy["<"] = SplitWhenLessThan;
+      SplitStrategy[">"] = SplitWhenGreaterThan;
+    }
+    
+    private static IEnumerable<SplitSegment> SplitWhenLessThan(Segment segmentToSplit, long operand)
+    {
+      var relation = segmentToSplit.Contains(operand);
+      switch (relation)
+      {
+        case Relation.XAboveSegment:
+          yield return new SplitSegment(segmentToSplit, true);
+          break;
+        case Relation.XBelowSegment:
+          yield return new SplitSegment(segmentToSplit, false);
+          break;
+        case Relation.XInSegment:
+          var segments = segmentToSplit.SplitAt(operand - 1);
+          yield return new SplitSegment(segments[0], true);
+          yield return new SplitSegment(segments[1], false);
+          break;
+      }
+      return resultBuilder.ToArray();
+    }
+  
+    private static IEnumerable<SplitSegment> SplitWhenGreaterThan(Segment segmentToSplit, long operand)
+    {
+      var resultBuilder = new List<SplitSegment>();
+      var relation = segmentToSplit.Contains(operand);
+      switch (relation)
+      {
+        case Relation.XAboveSegment:
+          yield return new SplitSegment(segmentToSplit, false);
+          break;
+        case Relation.XBelowSegment:
+          yield return new SplitSegment(segmentToSplit, true);
+          break;
+        case Relation.XInSegment:
+          var segments = segmentToSplit.SplitAt(operand);
+          yield return new SplitSegment(segments[0], false);
+          yield return new SplitSegment(segments[1], true);
+          break;
+      }
+      return resultBuilder.ToArray();
     }
     
     public long Operand { get; private set; }
@@ -325,12 +381,97 @@ public static class DayElevenProgram
       Optr = optr;
     }
     
-    public bool Matches(long input)
+    public SplitSegment[] Split(Segment segmentToSplit)
     {
-      return Operations[Optr](input, Operand);
+      return SplitStrategy[Optr](segmentToSplit, Operand);
     }
+    
+    //public bool Matches(long input)
+    //{
+    //  return Operations[Optr](input, Operand);
+    //}
   }
   
+  private class SplitSegment(Segment newSegment, bool matched)
+  {
+    public Segment NewSegment => newSegment;
+    public bool Matched => matched;
+  }
+
+  private class Segment
+  {
+    public readonly long? Min;
+    public readonly long? Max;
+    
+    private Segment(long? min, long? max)
+    {
+      Min = min;
+      Max = max;
+    }
+    
+    public static Segment Full => new Segment(null, null);
+    
+    public Relation Contains(long x)
+    {
+      bool minOrAbove = !Min.HasValue || x >= Min.Value;
+      bool maxOrBelow = !Max.HasValue || x <= Max.Value;
+      if (minOrAbove && maxOrBelow)
+        return Relation.XInSegment;
+      if (Min.HasValue && Min.Value > x)
+        return Relation.XBelowSegment;
+      if (Max.HasValue && Max.Value < x)
+        return Relation.XAboveSegment;
+      throw new InvalidOperationException("The three values of Relation were supposed to be exhaustive");
+    }
+
+    public long Count
+    {
+      get
+      {
+        if (!Min.HasValue || !Max.HasValue)
+          throw new InvalidOperationException("Tried to get the Count of an unbounded Segment.");
+
+        return Max.Value - Min.Value + 1;
+      }
+    }
+    
+    // Returns an array of one or two SplitSegment, telling you
+    // which Segment(s) of the number line to carry forward,
+    // and whether each one came from matching or not matching
+    // <c>condition</c>.
+    public (Segment SegA, Segment SegB) SplitAt(long maxOfLowerSegment)
+    {
+      return (
+        new Segment(Min, maxOfLowerSegment),
+        new Segment(maxOfLowerSegment + 1L, Max),
+      );
+    }
+    
+    public Segment Negated()
+    {
+      return new Segment(
+        Max.HasValue ? -Max.Value : null,
+        Min.HasValue ? -Min.Value : null
+      );
+    }
+    
+    public Segment ShiftedBy(long offset)
+    {
+      return new Segment(
+        Min.HasValue ? Min.Value + offset : null,
+        Max.HasValue ? Max.Value + offset : null;
+      );
+    }
+  }
+
+  private enum Relation
+  {
+    XInSegment,
+    XAboveSegment,
+    XBelowSegment
+  }
+  // End of new content - stuff below is defunct
+
   private class ResultFoundEventArgs(long result)
   {
     public long Result => result;
