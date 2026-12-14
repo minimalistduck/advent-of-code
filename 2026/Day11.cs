@@ -36,7 +36,7 @@ public static class DayElevenProgram
     //       * the result of applying Rule to each SplitSegment that Matched
     //       * each Segment from a SplitSegment that !Matched
     //   worklist := newWorklist
-    // var partTwo = worklist.Where(seg => seg.Contains(2026) == Relation.XInSegment).Sum(seg.Count);
+    // var partTwo = worklist.Count(seg => seg.Contains(2026) == Relation.XInSegment);
     throw new NotImplementedException();
   }
 
@@ -423,18 +423,7 @@ public static class DayElevenProgram
         return Relation.XAboveSegment;
       throw new InvalidOperationException("The three values of Relation were supposed to be exhaustive");
     }
-
-    public long Count
-    {
-      get
-      {
-        if (!Min.HasValue || !Max.HasValue)
-          throw new InvalidOperationException("Tried to get the Count of an unbounded Segment.");
-
-        return Max.Value - Min.Value + 1;
-      }
-    }
-    
+  
     // Returns an array of one or two SplitSegment, telling you
     // which Segment(s) of the number line to carry forward,
     // and whether each one came from matching or not matching
