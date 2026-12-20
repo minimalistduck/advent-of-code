@@ -4,11 +4,10 @@ public static class DayElevenProgram
   
   public static void Main(string[] args)
   {
-    // The script Day11-preprocess.ps1 generates two C# files from the input file.
-    // One is a standalone program that can be executed to solve Part 1
-    // The other is a companion partial class to this one, defining the MakeRules method.
-    // For upload, I have copied that generated method into this file.
-    MakeRules();
+    // The code for MakeRules and MakeExampleRules was auto-generated
+    // by the script Day11-preprocess.ps1.
+    // The same script also generated a standalone program that solved Part 1.
+    MakeExampleRules();
     
     // 126 is too low
     SolvePartTwo();
@@ -28,48 +27,46 @@ public static class DayElevenProgram
   private static void SolvePartTwo()
   {
     // Initialise a worklist with Segment.Full.
-    // For each rule:
-    //   initialise an empty newWorklist
-    //   for each segment in worklist:
-    //     if Rule.Condition is not null, Split each Segment
-    //     add the following to newWorklist:
-    //       * the result of applying Rule to each SplitSegment that Matched
-    //       * each Segment from a SplitSegment that !Matched
+    var worklist = new List<Segment>();
+    worklist.Add(Segment.Full);
+    
+    foreach (var rule in _rules)
+    {
+      // TODO: I wonder if we want a more specialised collection?
+      var nextWorklist = new List<Segment>();
+      
+      foreach (var segment in worklist)
+      {
+        if (rule.Condition != null)
+        {
+          var splitByCondition = rule.Condition.Split(segment);
+          foreach (var subsegment in splitByCondition)
+          {
+            if (subsegment.Matched)
+            {
+              nextWorklist.Add(rule.ApplyTo(subsegment.Segment));
+            }
+            else
+            {
+              nextWorklist.Add(subsegment.Segment);
+            }
+          }
+        }
+        else
+        {
+          nextWorklist.Add(rule.ApplyTo(segment));
+        }
+      }
+    }
+    
+    // TODO:
+    //   transform the contents of newWorklist into Segments that partition the number line
+    //   ... using Thickness > 1 to represent overlap and Thickness = 0 to represent gaps
     //   worklist := newWorklist
-    // var partTwo = worklist.Count(seg => seg.Contains(2026) == Relation.XInSegment);
+    // var partTwo = worklist.Single(seg => seg.Contains(2026) == Relation.XInSegment).Thickness;
     throw new NotImplementedException();
   }
 
-  private static void SolvePartTwo_Old()
-  {
-    var partTwo = 0L;
-    var searcher = new CombinatorialPathExplorer(_rules, 2026L);
-    var solutionTracker = new SolutionTracker();
-    searcher.ResultFound += solutionTracker.OnResultFound;
-    while (searcher.MoveNext())
-    {
-    }
-    Console.WriteLine(partTwo);
-    return;
-    
-    // older implementation
-    /*
-    IEnumerable<long> numbers = new long[] { 2026L };
-    for (var r = _rules.Count - 1; r >= 0; r--)
-    {
-      //Console.Write($"Considering rule {r}: ");
-      numbers = _rules[r].PossibleInputsForOutputs(numbers);
-      //Console.WriteLine(string.Join(", ", numbers));
-    }
-
-    var partTwoNumbers = numbers.ToArray();
-    Array.Sort(partTwoNumbers);
-    //Console.WriteLine(string.Join(", ", partTwoNumbers));
-    Console.Write("Count: ");
-    Console.WriteLine(partTwoNumbers.Length);
-    */
-  }
-  
   public static void MakeExampleRules()
   {
     CreateRule(new AddRule(48L), new Condition("<", 460L));
@@ -254,70 +251,23 @@ public static class DayElevenProgram
     protected long Operand => operand;
     public Condition Condition { get; set; }
     protected abstract long InverseAppliedTo(long output);
-    
-    public IEnumerable<long> PossibleInputsForOutput(long output)
-    {
-      var result = new List<long>();
-      var inputWhenFalse = output;
-      var inputWhenTrue = InverseAppliedTo(output);
-      if (Condition is null)
-      {
-        result.Add(inputWhenTrue);
-      }
-      else
-      {
-        if (!Condition.Matches(inputWhenFalse))
-        {
-          result.Add(inputWhenFalse);
-        }
-        if (Condition.Matches(inputWhenTrue))
-        {
-          result.Add(inputWhenTrue);
-        }
-      }
-      return result;
-    }
-
-    public IEnumerable<long> PossibleInputsForOutputs(IEnumerable<long> possibleOutputs)
-    {
-      var result = new List<long>();
-      foreach (var possibleOutput in possibleOutputs)
-      {
-        var inputWhenFalse = possibleOutput;
-        var inputWhenTrue = InverseAppliedTo(possibleOutput);
-        if (Condition is null)
-        {
-          result.Add(inputWhenTrue);
-        }
-        else
-        {
-          if (!Condition.Matches(inputWhenFalse))
-          {
-            result.Add(inputWhenFalse);
-          }
-          if (Condition.Matches(inputWhenTrue))
-          {
-            result.Add(inputWhenTrue);
-          }
-        }
-      }
-      return result;
-    }
+    public abstract Segment ApplyTo(Segment input);    
   }
   
   private class AddRule(long operand) : Rule(operand)
   {
-    protected override long InverseAppliedTo(long output)
+    public override Segment ApplyTo(Segment input)
     {
-      return output - Operand;
+      return input.OffsetBy(Operand);
     }
   }
   
   private class SubtractRule(long operand) : Rule(operand)
   {
-    protected override long InverseAppliedTo(long output)
+    public override Segment ApplyTo(Segment input)
     {
-      return Operand - output;
+      var negated = input.Negated();
+      return negated.OffsetBy(Operand);
     }
   }
   
@@ -385,11 +335,6 @@ public static class DayElevenProgram
     {
       return SplitStrategy[Optr](segmentToSplit, Operand);
     }
-    
-    //public bool Matches(long input)
-    //{
-    //  return Operations[Optr](input, Operand);
-    //}
   }
   
   private class SplitSegment(Segment newSegment, bool matched)
@@ -402,14 +347,16 @@ public static class DayElevenProgram
   {
     public readonly long? Min;
     public readonly long? Max;
+    public readonly long Thickness;
     
-    private Segment(long? min, long? max)
+    private Segment(long? min, long? max, long thickness)
     {
       Min = min;
       Max = max;
+      Thickness = thickness;
     }
     
-    public static Segment Full => new Segment(null, null);
+    public static Segment Full => new Segment(null, null, 1);
     
     public Relation Contains(long x)
     {
@@ -424,15 +371,13 @@ public static class DayElevenProgram
       throw new InvalidOperationException("The three values of Relation were supposed to be exhaustive");
     }
   
-    // Returns an array of one or two SplitSegment, telling you
-    // which Segment(s) of the number line to carry forward,
-    // and whether each one came from matching or not matching
-    // <c>condition</c>.
+    // Returns an array of two SplitSegment, of the same Thickness,
+    // formed by splitting this Segment at maxOfLowerSegment.
     public (Segment SegA, Segment SegB) SplitAt(long maxOfLowerSegment)
     {
       return (
-        new Segment(Min, maxOfLowerSegment),
-        new Segment(maxOfLowerSegment + 1L, Max),
+        new Segment(Min, maxOfLowerSegment, Thickness),
+        new Segment(maxOfLowerSegment + 1L, Max, Thickness),
       );
     }
     
@@ -440,7 +385,8 @@ public static class DayElevenProgram
     {
       return new Segment(
         Max.HasValue ? -Max.Value : null,
-        Min.HasValue ? -Min.Value : null
+        Min.HasValue ? -Min.Value : null,
+        Thickness
       );
     }
     
@@ -448,7 +394,8 @@ public static class DayElevenProgram
     {
       return new Segment(
         Min.HasValue ? Min.Value + offset : null,
-        Max.HasValue ? Max.Value + offset : null;
+        Max.HasValue ? Max.Value + offset : null,
+        Thickness
       );
     }
   }
@@ -458,123 +405,5 @@ public static class DayElevenProgram
     XInSegment,
     XAboveSegment,
     XBelowSegment
-  }
-  // End of new content - stuff below is defunct
-
-  private class ResultFoundEventArgs(long result)
-  {
-    public long Result => result;
-  }
-  
-  private class CombinatorialPathExplorer
-  {
-    private Rule[] _rulesToExplore;
-    private Stack<Alternative> _unexploredAlternatives = new Stack<Alternative>();
-    private int _currentPosition;
-    private long _currentOutput;
-    
-    public CombinatorialPathExplorer(IEnumerable<Rule> rules, long finalOutput)
-    {
-      _rulesToExplore = rules.ToArray();
-      _currentPosition = _rulesToExplore.Length;
-      _currentOutput = finalOutput;
-    }
-    
-    public event EventHandler<ResultFoundEventArgs> ResultFound;
-  
-    public bool MoveNext()
-    {
-      _currentPosition--;
-      
-      if (_currentPosition < 0)
-      {
-        if (_unexploredAlternatives.Count > 0)
-        {
-          MoveTo(_unexploredAlternatives.Pop());
-          return true;
-        }
-        else
-        {
-          return false;
-        }
-      }
-      
-      var possibles = _rulesToExplore[_currentPosition].PossibleInputsForOutput(_currentOutput).ToArray();
-      
-      if (_currentPosition == 0)
-      {
-        foreach (var p in possibles)
-        {
-          ResultFound?.Invoke(this, new ResultFoundEventArgs(p));
-        }
-      }
-      else
-      {
-        if (possibles.Length == 0)
-        {
-          if (_unexploredAlternatives.Count > 0)
-          {
-            MoveTo(_unexploredAlternatives.Pop());
-            return true;
-          }
-          else
-          {
-            return false;
-          }
-        }
-        
-        _currentOutput = possibles[0];
-        for (var i = 1; i < possibles.Length; i++)
-        {
-          _unexploredAlternatives.Push(new Alternative(_currentPosition, possibles[i]));
-        }
-      }
-      return true;
-    }
-    
-    private void MoveTo(Alternative a)
-    {
-      _currentPosition = a.RuleIndex;
-      _currentOutput = a.Output;
-    }
-  }
-  
-  private class Alternative(int ruleIndex, long output)
-  {
-    public int RuleIndex => ruleIndex;
-    public long Output => output;
-  }
-  
-  private class SolutionTracker
-  {
-    private long _count = 0L;
-    private long _min = long.MaxValue;
-    private long _max = long.MinValue;
-    
-    public void OnResultFound(object sender, ResultFoundEventArgs e)
-    {
-      _count++;
-      
-      if (e.Result == _min)
-      {
-        throw new InvalidOperationException($"Result {_min} was seen more than once");
-      }
-      if (e.Result == _max)
-      {
-        throw new InvalidOperationException($"Result {_max} was seen more than once");
-      }
-      
-      if (e.Result < _min)
-      {
-        _min = e.Result;
-      }
-      if (e.Result > _max)
-      {
-        _max = e.Result;
-      }
-      
-      if (_count % 1_000_000L == 0)
-        Console.WriteLine($"At {_count} range was [{_min},{_max}]");
-    }
   }
 }
