@@ -250,7 +250,6 @@ public static class DayElevenProgram
   {
     protected long Operand => operand;
     public Condition Condition { get; set; }
-    protected abstract long InverseAppliedTo(long output);
     public abstract Segment ApplyTo(Segment input);    
   }
   
