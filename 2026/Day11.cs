@@ -44,11 +44,11 @@ public static class DayElevenProgram
           {
             if (subsegment.Matched)
             {
-              nextWorklist.Add(rule.ApplyTo(subsegment.Segment));
+              nextWorklist.Add(rule.ApplyTo(subsegment.NewSegment));
             }
             else
             {
-              nextWorklist.Add(subsegment.Segment);
+              nextWorklist.Add(subsegment.NewSegment);
             }
           }
         }
@@ -257,7 +257,7 @@ public static class DayElevenProgram
   {
     public override Segment ApplyTo(Segment input)
     {
-      return input.OffsetBy(Operand);
+      return input.ShiftedBy(Operand);
     }
   }
   
@@ -266,7 +266,7 @@ public static class DayElevenProgram
     public override Segment ApplyTo(Segment input)
     {
       var negated = input.Negated();
-      return negated.OffsetBy(Operand);
+      return negated.ShiftedBy(Operand);
     }
   }
   
@@ -297,7 +297,6 @@ public static class DayElevenProgram
           yield return new SplitSegment(segments.SegB, false);
           break;
       }
-      return resultBuilder.ToArray();
     }
   
     private static IEnumerable<SplitSegment> SplitWhenGreaterThan(Segment segmentToSplit, long operand)
@@ -318,7 +317,6 @@ public static class DayElevenProgram
           yield return new SplitSegment(segments.SegB, true);
           break;
       }
-      return resultBuilder.ToArray();
     }
     
     public long Operand { get; private set; }
@@ -330,7 +328,7 @@ public static class DayElevenProgram
       Optr = optr;
     }
     
-    public SplitSegment[] Split(Segment segmentToSplit)
+    public IEnumerable<SplitSegment> Split(Segment segmentToSplit)
     {
       return SplitStrategy[Optr](segmentToSplit, Operand);
     }
