@@ -60,9 +60,9 @@ public static class DayElevenProgram
     }
     
     // TODO:
-    //   transform the contents of newWorklist into Segments that partition the number line
+    //   transform the contents of nextWorklist into Segments that partition the number line
     //   ... using Thickness > 1 to represent overlap and Thickness = 0 to represent gaps
-    //   worklist := newWorklist
+    //   worklist := nextWorklist
     // var partTwo = worklist.Single(seg => seg.Contains(2026) == Relation.XInSegment).Thickness;
     throw new NotImplementedException();
   }
@@ -294,8 +294,8 @@ public static class DayElevenProgram
           break;
         case Relation.XInSegment:
           var segments = segmentToSplit.SplitAt(operand - 1);
-          yield return new SplitSegment(segments[0], true);
-          yield return new SplitSegment(segments[1], false);
+          yield return new SplitSegment(segments.SegA, true);
+          yield return new SplitSegment(segments.SegB, false);
           break;
       }
       return resultBuilder.ToArray();
@@ -315,8 +315,8 @@ public static class DayElevenProgram
           break;
         case Relation.XInSegment:
           var segments = segmentToSplit.SplitAt(operand);
-          yield return new SplitSegment(segments[0], false);
-          yield return new SplitSegment(segments[1], true);
+          yield return new SplitSegment(segments.SegA, false);
+          yield return new SplitSegment(segments.SegB, true);
           break;
       }
       return resultBuilder.ToArray();
@@ -371,13 +371,13 @@ public static class DayElevenProgram
       throw new InvalidOperationException("The three values of Relation were supposed to be exhaustive");
     }
   
-    // Returns an array of two SplitSegment, of the same Thickness,
+    // Returns two Segments, of the same Thickness,
     // formed by splitting this Segment at maxOfLowerSegment.
     public (Segment SegA, Segment SegB) SplitAt(long maxOfLowerSegment)
     {
       return (
         new Segment(Min, maxOfLowerSegment, Thickness),
-        new Segment(maxOfLowerSegment + 1L, Max, Thickness),
+        new Segment(maxOfLowerSegment + 1L, Max, Thickness)
       );
     }
     
