@@ -57,12 +57,8 @@ public static class DayElevenProgram
           nextWorklist.Add(rule.ApplyTo(segment));
         }
       }
+      worklist = Segment.Consolidate(nextWorklist);
     }
-    
-    // TODO:
-    //   transform the contents of nextWorklist into Segments that partition the number line
-    //   ... using Thickness > 1 to represent overlap and Thickness = 0 to represent gaps
-    //   worklist := nextWorklist
     // var partTwo = worklist.Single(seg => seg.Contains(2026) == Relation.XInSegment).Thickness;
     throw new NotImplementedException();
   }
@@ -394,6 +390,45 @@ public static class DayElevenProgram
         Max.HasValue ? Max.Value + offset : null,
         Thickness
       );
+    }
+    
+    public static List<Segment> Consolidate(List<Segment> unconsolidatedSegments)
+    {
+      var boundaries = new List<(long? Start, long ThicknessDelta)>();
+      
+      foreach (var seg in unconsolidatedSegments)
+      {
+        boundaries.Add( (seg.Min, seg.Thickness) );
+        if (seg.Max.HasValue)
+        {
+          boundaries.Add( (seg.Max + 1L, -seg.Thickness) );
+        }
+      }
+      boundaries.Sort(seg => seg.Start);
+      
+      var result = new List<Segment>();
+      for (var i = 1; i < boundaries.Count - 1; i++)
+      {
+        var combinedThickness = boundaries[i-1].Thickness;
+        // handle duplicate start values
+        while (boundaries[i].Start == boundaries[i-1].Start)
+        {
+          combinedThickness += boundaries[i].Thickness;
+          i++;
+        }
+        result.Add(new Segment(boundaries[i-1].Start, boundaries[i].Start.Value - 1L, combinedThickness));
+      }
+      
+      // TODO: something doesn't make sense here. we're allowing for multiple Start == null
+      // but assuming only the last one has End == null
+      var last = boundaries.Count - 1;
+      result.Add(new Segment(boundaries[last].Start, null, boundaries[last].Thickness));
+      
+      return result;
+      // TODO:
+      //   transform the contents of nextWorklist into Segments that partition the number line
+      //   ... using Thickness > 1 to represent overlap and Thickness = 0 to represent gaps
+      //   worklist := nextWorklist
     }
   }
 
