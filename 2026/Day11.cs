@@ -7,7 +7,7 @@ public static class DayElevenProgram
     // The code for MakeRules and MakeExampleRules was auto-generated
     // by the script Day11-preprocess.ps1.
     // The same script also generated a standalone program that solved Part 1.
-    MakeExampleRules();
+    MakeRules();
     
     // 126 is too low
     SolvePartTwo();
@@ -57,10 +57,22 @@ public static class DayElevenProgram
           nextWorklist.Add(rule.ApplyTo(segment));
         }
       }
+      Dump(nextWorklist);
       worklist = Segment.Consolidate(nextWorklist);
+      Dump(worklist);
     }
-    // var partTwo = worklist.Single(seg => seg.Contains(2026) == Relation.XInSegment).Thickness;
-    throw new NotImplementedException();
+    var partTwo = Segment.ThicknessAt(worklist, 2026);
+    Console.WriteLine(partTwo);
+  }
+  
+  private static void Dump(List<Segment> segments)
+  {
+    var result = new StringBuilder();
+    foreach (var seg in segments)
+    {
+      result.AppendFormat("{0} over [{1}:{2}], ", seg.Thickness, seg.Min.HasValue ? seg.Min.Value : "?", seg.Max.HasValue ? seg.Max.Value : "?");
+    }
+    Console.WriteLine(result.ToString().TrimEnd());
   }
 
   public static void MakeExampleRules()
@@ -394,42 +406,49 @@ public static class DayElevenProgram
     
     public static List<Segment> Consolidate(List<Segment> unconsolidatedSegments)
     {
-      var boundaries = new List<(long? Start, long ThicknessDelta)>();
-      
+      var boundariesBuilder = new SortedSet<long>();
       foreach (var seg in unconsolidatedSegments)
       {
-        boundaries.Add( (seg.Min, seg.Thickness) );
+        if (seg.Min.HasValue)
+        {
+          boundariesBuilder.Add(seg.Min.Value);
+        }
         if (seg.Max.HasValue)
         {
-          boundaries.Add( (seg.Max + 1L, -seg.Thickness) );
+          boundariesBuilder.Add(seg.Max.Value + 1L);
         }
       }
-      boundaries.Sort(seg => seg.Start);
       
+      var boundaries = boundariesBuilder.ToList();
       var result = new List<Segment>();
-      for (var i = 1; i < boundaries.Count - 1; i++)
+      
+      // 0th boundary - special case
+      var max = boundaries[0] - 1L;
+      result.Add(new Segment(null, max, ThicknessAt(unconsolidatedSegments, max)));
+      
+      var min = boundaries[0];
+      for (var b = 1; b < boundaries.Count; b++)
       {
-        var combinedThickness = boundaries[i-1].Thickness;
-        // handle duplicate start values
-        while (boundaries[i].Start == boundaries[i-1].Start)
-        {
-          combinedThickness += boundaries[i].Thickness;
-          i++;
-        }
-        result.Add(new Segment(boundaries[i-1].Start, boundaries[i].Start.Value - 1L, combinedThickness));
+        max = boundaries[b] - 1L;
+        var th = ThicknessAt(unconsolidatedSegments, min);
+        var th2 = ThicknessAt(unconsolidatedSegments, max);
+        if (th != th2)
+          throw new InvalidOperationException($"Found {th} segments at {min} but {th2} at {max}");
+        result.Add(new Segment(min, max, th));
+        min = boundaries[b];
       }
       
-      // TODO: something doesn't make sense here. we're allowing for multiple Start == null
-      // but assuming only the last one has End == null
-      var last = boundaries.Count - 1;
-      result.Add(new Segment(boundaries[last].Start, null, boundaries[last].Thickness));
+      // last boundary - special case
+      var lastMin = max + 1L;
+      result.Add(new Segment(lastMin, null, ThicknessAt(unconsolidatedSegments, lastMin)));
       
       return result;
-      // TODO:
-      //   transform the contents of nextWorklist into Segments that partition the number line
-      //   ... using Thickness > 1 to represent overlap and Thickness = 0 to represent gaps
-      //   worklist := nextWorklist
     }
+    
+    public static long ThicknessAt(List<Segment> segments, long position)
+    {
+      return segments.Where(seg => seg.Contains(position) == Relation.XInSegment).Sum(seg => seg.Thickness);
+    }    
   }
 
   private enum Relation
