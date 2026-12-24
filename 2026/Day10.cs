@@ -4,20 +4,30 @@ public static class DayTenProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
-    SolvePartOne(lines);
+    Solve(lines);
   }
 
-  private static void SolvePartOne(string[] lines)
+  private static void Solve(string[] lines)
   {
     var partOne = 1L;
+    var partTwo = 1L;
+    var gridCount = 0;
     List<string> subProblemLines = new List<string>();
     // append an empty line so that the last subproblem gets processed
     foreach (var line in lines.Concat(new string[] { string.Empty }))
     {
       if (string.IsNullOrWhiteSpace(line))
       {
-        partOne *= ResultForGrid(subProblemLines.ToArray());
+        var partOneHere = PartOneResultForGrid(subProblemLines.ToArray());
+        partOne *= partOneHere;
+        Console.WriteLine($"It takes {partOneHere} individual moves for all robots to reach the target.");
+        
+        if (gridCount != 1) // TODO: try skipping difficult grid to see how others fare
+        {
+          partTwo *= PartTwoResultForGrid(subProblemLines.ToArray());
+        }
         subProblemLines.Clear();
+        gridCount++;
       }
       else
       {
@@ -27,15 +37,78 @@ public static class DayTenProgram
 
     Console.WriteLine(partOne);
   }
-
-  private static void SolvePartTwo(string[] lines)
+  
+  private static long PartTwoResultForGrid(string[] lines)
   {
-    var partTwo = 0;
+    var result = 0L;
+    var width = lines[0].Length;
+    var height = lines.Length;
 
-    Console.WriteLine(partTwo);
+    // We're exploiting the observation that end points appear in an
+    // order that matches their start points
+    var startPoints = new List<Point>();
+    var endPoints = new List<Point>();
+    for (int y = 0; y < height; y++)
+    {
+      for (int x = 0; x < width; x++)
+      {
+        if (lines[y][x] == '@')
+        {
+          startPoints.Add(new Point(x,y));
+        }
+        else if (lines[y][x] == 'S')
+        {
+          endPoints.Add(new Point(x,y));
+        }
+      }
+    }
+    
+    var initialVector = new Vector(startPoints);
+    var targetVector = new Vector(endPoints);
+    
+    var frontier = new HashSet<Vector>();
+    var visited = new HashSet<Vector>();
+    frontier.Add(initialVector);
+
+    while (!visited.Contains(targetVector))
+    {
+      // Getting to 7 million vectors locked up my PC
+      Console.WriteLine($"At distance {result}; processing {frontier.Count} vector(s).");
+      visited.UnionWith(frontier);
+      var nextFrontier = new HashSet<Vector>();
+      
+      foreach (var currentVector in frontier)
+      {
+        foreach (var d in Direction.All)
+        {
+          var newPoints = new List<Point>();
+          foreach (var p in currentVector.Points)
+          {
+            var newPoint = p;
+            newPoint.Offset(d.Offset);
+            if (lines[newPoint.Y][newPoint.X] == '#')
+            {
+              newPoints.Add(p);
+            }
+            else
+            {
+              newPoints.Add(newPoint);
+            }
+          }
+          var newVector = new Vector(newPoints);
+          if (!visited.Contains(newVector))
+          {
+            nextFrontier.Add(newVector);
+          }
+        }
+      }
+      frontier = nextFrontier;
+      result++;
+    }
+    return result;
   }
 
-  private static long ResultForGrid(string[] lines)
+  private static long PartOneResultForGrid(string[] lines)
   {
     var result = 0L;
     var width = lines[0].Length;
@@ -92,6 +165,30 @@ public static class DayTenProgram
       worklist = result.Frontier().ToArray();
     }
     return result;
+  }
+  
+  private class Vector
+  {
+    private readonly Point[] _points;
+    private readonly string _str;
+    
+    public Vector(IEnumerable<Point> points)
+    {
+      _points = points.ToArray();
+      _str = string.Join(" ", _points);
+    }
+    
+    public IEnumerable<Point> Points => _points;
+    
+    public override int GetHashCode() => _str.GetHashCode();
+    
+    public override bool Equals(object obj)
+    {
+      var otherVector = obj as Vector;
+      if (otherVector is null)
+        return false;
+      return string.Equals(_str, otherVector._str);
+    }
   }
 }
 
