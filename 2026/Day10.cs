@@ -22,10 +22,8 @@ public static class DayTenProgram
         partOne *= partOneHere;
         Console.WriteLine($"It takes {partOneHere} individual moves for all robots to reach the target.");
         
-        if (gridCount != 1) // TODO: try skipping difficult grid to see how others fare
-        {
-          partTwo *= PartTwoResultForGrid(subProblemLines.ToArray());
-        }
+        partTwo *= PartTwoResultForGrid(subProblemLines.ToArray());
+
         subProblemLines.Clear();
         gridCount++;
       }
