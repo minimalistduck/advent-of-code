@@ -33,7 +33,7 @@ public static class DayTenProgram
       }
     }
 
-    Console.WriteLine(partOne);
+    Console.WriteLine(partTwo);
   }
   
   private static long PartTwoResultForGrid(string[] lines)
