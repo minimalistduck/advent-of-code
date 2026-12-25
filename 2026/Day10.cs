@@ -66,8 +66,7 @@ public static class DayTenProgram
     Dictionary<Point, int> distanceFromTarget = new Dictionary<Point, int>();
     foreach (var target in endPoints)
     {
-      var backtracker = new ResultTracker();
-      backtracker.ExploreFrom(target);
+      var backtracker = ExploreFrom(target, lines);
       foreach (var kvp in backtracker.Entries)
       {
         distanceFromTarget.Add(kvp.Key, kvp.Value);
