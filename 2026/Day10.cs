@@ -62,6 +62,19 @@ public static class DayTenProgram
         }
       }
     }
+
+    // to prune unfruitful lines of enquiry, we need a way of knowing
+    // how close we are coming to the target
+    Dictionary<Point, int> distanceFromTarget = new Dictionary<Point, int>();
+    foreach (var target in endPoints)
+    {
+      var backtracker = new ResultTracker();
+      backtracker.ExploreFrom(target);
+      foreach (var kvp in backtracker.Entries)
+      {
+        distanceFromTarget.Add(kvp.Key, kvp.Value);
+      }
+    }
     
     var initialVector = new Vector(startPoints);
     var targetVector = new Vector(endPoints);
@@ -102,11 +115,22 @@ public static class DayTenProgram
           }
         }
       }
-      frontier = nextFrontier;
+
+      var scoredNextFrontier = nextFrontier.Select(v => (v, Score(v, distanceFromTarget)) ).ToList();
+      while (scoredNextFrontier.Count >= 1_000_000)
+      {
+        var toPurge = scoredNextFrontier.Max(entry => entry.Score);
+        scoredNextFrontier = scoredNextFrontier.Where(entry => entry.Score != toPurge).ToList();
+      }
+      
+      frontier = new HashSet<Vector>(scoredNextFrontier.Select(entry => entry.Vector));
       result++;
     }
     return result;
   }
+
+  private static int Score(Vector v, Dictionary<Point, int> pointScores) =>
+    v.Points.Sum(p => pointScores[p]);
 
   private static long PartOneResultForGrid(string[] lines)
   {
