@@ -114,7 +114,7 @@ public static class DayTenProgram
         }
       }
 
-      var scoredNextFrontier = nextFrontier.Select(v => (v, Score(v, distanceFromTarget)) ).ToList();
+      List<(Vector Vector, int Score)> scoredNextFrontier = nextFrontier.Select(v => (v, Score(v, distanceFromTarget)) ).ToList();
       while (scoredNextFrontier.Count >= 1_000_000)
       {
         var toPurge = scoredNextFrontier.Max(entry => entry.Score);
