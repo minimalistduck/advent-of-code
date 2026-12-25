@@ -4,6 +4,7 @@ public static class DayTenProgram
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
 
+    // 1056290560 is too high for part 2
     Solve(lines);
   }
 
