@@ -124,7 +124,7 @@ public static class DayTenProgram
       frontier = new HashSet<Vector>(scoredNextFrontier.Select(entry => entry.Vector));
       result++;
     }
-    return result;
+    return result - 1L;
   }
 
   private static int Score(Vector v, Dictionary<Point, int> pointScores) =>
