@@ -1,6 +1,6 @@
 $year = "2026"
 $day = [DateTime]::UtcNow.ToString("dd")
-$day = "10"
+$day = "07"
 
 $ideCodingPath = Join-Path $PSScriptRoot "..\\$year"
 $sourceFile = Join-Path $ideCodingPath "Day$($day).cs"
