@@ -3,7 +3,7 @@ public static class DaySevenProgram
   public static void Main(string[] args)
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
-    Func<string, string> mapperFunc = GetMapperFunc();
+    Func<string, string> mapperFunc = MapperFunc(forPartTwo: true);
 
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
@@ -69,6 +69,21 @@ public static class DaySevenProgram
 
     Solve(nodes, "SHOVEL");
     Solve(nodes, "X");
+  }
+
+  private static Func<string, string> MapperFunc(bool forPartTwo)
+  {
+    var aliaser = new Dictionary<string, string>();
+    if (forPartTwo)
+    {
+      // TODO: populate aliaser
+    }
+    return x =>
+    {
+      string result;
+      aliaser.TryGetValue(x, out result);
+      return result ?? x;
+    };
   }
 
   private static void Solve(Dictionary<string, Node> nodes, string target)
