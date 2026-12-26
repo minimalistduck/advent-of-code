@@ -7,6 +7,8 @@ public static class DayTenProgram
     // 1056290560 is too high for part 2
     Solve(lines);
   }
+  
+  private static bool VerboseLogging = false;
 
   private static void Solve(string[] lines)
   {
@@ -21,9 +23,11 @@ public static class DayTenProgram
       {
         var partOneHere = PartOneResultForGrid(subProblemLines.ToArray());
         partOne *= partOneHere;
-        Console.WriteLine($"It takes {partOneHere} individual moves for all robots to reach the target.");
+        Console.WriteLine($"It takes {partOneHere} individual moves for all robots to reach a target.");
         
-        partTwo *= PartTwoResultForGrid(subProblemLines.ToArray());
+        var partTwoHere = PartTwoResultForGrid(subProblemLines.ToArray());
+        partTwo *= partTwoHere;
+        Console.WriteLine($"It takes {partTwoHere} combined moves for all robots to reach their targets");
 
         subProblemLines.Clear();
         gridCount++;
@@ -83,8 +87,9 @@ public static class DayTenProgram
 
     while (!visited.Contains(targetVector))
     {
-      // Getting to 7 million vectors locked up my PC
-      Console.WriteLine($"At distance {result}; processing {frontier.Count} vector(s).");
+      if (VerboseLogging)
+        Console.WriteLine($"At distance {result}; processing {frontier.Count} vector(s).");
+
       visited.UnionWith(frontier);
       var nextFrontier = new HashSet<Vector>();
       
@@ -114,6 +119,7 @@ public static class DayTenProgram
         }
       }
 
+      // Getting to 7 million vectors locked up my PC - hence this pruning
       List<(Vector Vector, int Score)> scoredNextFrontier = nextFrontier.Select(v => (v, Score(v, distanceFromTarget)) ).ToList();
       while (scoredNextFrontier.Count >= 1_000_000)
       {
@@ -124,6 +130,9 @@ public static class DayTenProgram
       frontier = new HashSet<Vector>(scoredNextFrontier.Select(entry => entry.Vector));
       result++;
     }
+    
+    // I don't know why it's necessary to subtract 1, but it matches the results
+    // given for the example
     return result - 1L;
   }
 
