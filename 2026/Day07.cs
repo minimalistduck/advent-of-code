@@ -3,12 +3,13 @@ public static class DaySevenProgram
   public static void Main(string[] args)
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
+    Func<string, string> mapperFunc = GetMapperFunc();
 
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
     {
       var split = line.Split(" ");
-      var nodeName = split[0];
+      var nodeName = mapperFunc(split[0]);
 
       Node node;
       if (!nodes.TryGetValue(nodeName, out node))
@@ -24,7 +25,7 @@ public static class DaySevenProgram
       }
       else if (split[2] == "between")
       {
-        var one = split[3];
+        var one = mapperFunc(split[3]);
         Node nodeOne;
         if (!nodes.TryGetValue(one, out nodeOne))
         {
@@ -32,7 +33,7 @@ public static class DaySevenProgram
           nodes.Add(one, nodeOne);
         }
         
-        var two = split[5];
+        var two = mapperFunc(split[5]);
         Node nodeTwo;
         if (!nodes.TryGetValue(two, out nodeTwo))
         {
@@ -49,11 +50,12 @@ public static class DaySevenProgram
       {
         var coords = split[2].Split(",");
         var offset = new Point(int.Parse(coords[0]), int.Parse(coords[1]));
+        var other = mapperFunc(split[4]);
         Node fromNode;
-        if (!nodes.TryGetValue(split[4], out fromNode))
+        if (!nodes.TryGetValue(other, out fromNode))
         {
-          fromNode = new Node(split[4]);
-          nodes.Add(split[4], fromNode);
+          fromNode = new Node(other);
+          nodes.Add(other, fromNode);
         }
         var rule = new OffsetRule(fromNode, node, offset);
         node.AddRule(rule);
