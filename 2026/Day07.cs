@@ -158,11 +158,15 @@ public static class DaySevenProgram
     }
     return x =>
     {
-      if (aliaser.TryGetValue(x, out string result))
+      if (!aliaser.TryGetValue(x, out string result))
       {
-        return result;
+        result = x;
       }
-      return x;
+      if (x.Equals("SKW"))
+      {
+        Console.WriteLine($"{x} --> {result}");
+      }
+      return result;
     };
   }
 
