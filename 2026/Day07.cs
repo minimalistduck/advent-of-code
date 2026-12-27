@@ -223,6 +223,9 @@ public static class DaySevenProgram
     {
       for (int j = i+1; j < relevantRules.Length; j++)
       {
+        if (relevantRules[i].Equals(relevantRules[j]))
+          continue;
+        
         var iRuleNodes = relevantRules[i].Nodes.Select(n => n.Name).ToArray();
         var jRuleNodes = relevantRules[j].Nodes.Select(n => n.Name).ToArray();
         if (iRuleNodes[0] == jRuleNodes[0] && iRuleNodes[1] == jRuleNodes[1])
@@ -409,6 +412,20 @@ public static class DaySevenProgram
         var deltaY = locations[midNode].Y - locations[startNode].Y;
         return new Point(start.X + deltaX, start.Y + deltaY);
       }
+    }
+
+    public override bool Equals(object obj)
+    {
+      var other = obj as EquidistantRule;
+      if (other is null)
+        return false;
+      if (other.midNode != midNode)
+        return false;
+      if (other.startNode == startNode && other.endNode == endNode)
+        return true;
+      if (other.startNode == endNode && other.endNode == startNode)
+        return true;
+      return false;
     }
 
     public override string ToString() =>
