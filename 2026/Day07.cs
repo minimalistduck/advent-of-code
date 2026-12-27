@@ -143,6 +143,18 @@ public static class DaySevenProgram
       aliaser["PVP"]="GWKNQQ";
       aliaser["VHRNV"]="QQWDF";
       aliaser["JDWTCD"]="VSJTW";
+      aliaser["SKW"]="GPWQ";
+      aliaser["VDD"]="JJWVSR";
+      aliaser["SK"]="WWDMFS";
+      aliaser["KHPG"]="WVQJ";
+      aliaser["QKSKQG"]="JJKGFD";
+      aliaser["KHPG"]="VGCQ";
+      aliaser["NMQRH"]="QMM";
+      aliaser["VGCQ"]="GP";
+      aliaser["DCVGV"]="NHTD";
+      aliaser["DCN"]="WCWQDV";
+      aliaser["DK"]="NG";
+      aliaser["PVR"]="WJHBF";
     }
     return x =>
     {
