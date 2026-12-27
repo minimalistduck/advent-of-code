@@ -158,9 +158,11 @@ public static class DaySevenProgram
     }
     return x =>
     {
-      string result;
-      aliaser.TryGetValue(x, out result);
-      return result ?? x;
+      if (aliaser.TryGetValue(x, out string result))
+      {
+        return result;
+      }
+      return x;
     };
   }
 
