@@ -3,7 +3,7 @@ public static class DaySevenProgram
   public static void Main(string[] args)
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
-    Func<string, string> mapperFunc = MapperFunc(forPartTwo: true);
+    Func<string, string> mapperFunc = MapperFunc(forPartTwo: false);
 
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
@@ -67,8 +67,8 @@ public static class DaySevenProgram
       }
     }
 
-    Solve(nodes, "SHOVEL");
-    Solve(nodes, "X");
+    //Solve(nodes, "SHOVEL");
+    Solve(nodes, "X", true);
   }
 
   private static Func<string, string> MapperFunc(bool forPartTwo)
@@ -164,7 +164,7 @@ public static class DaySevenProgram
     };
   }
 
-  private static void Solve(Dictionary<string, Node> nodes, string target)
+  private static void Solve(Dictionary<string, Node> nodes, string target, bool verboseLogging = false)
   {
     // I think there is a simple-ish recursive implementation, but I have
     // a feeling we want to detect cycles
@@ -175,6 +175,11 @@ public static class DaySevenProgram
     while (worklist.Any())
     {
       var currNodeName = worklist.Dequeue();
+      if (verboseLogging)
+      {
+        var rules = string.Join("; ", nodes[currNodeName].Rules);
+        Console.WriteLine($"{currNodeName} - {rules}");
+      }
       foreach (var neighbour in nodes[currNodeName].Neighbours)
       {
         var isNew = reachable.Add(neighbour.Name);
