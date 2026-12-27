@@ -366,6 +366,10 @@ public static class DaySevenProgram
 
   private class EquidistantRule(Node startNode, Node midNode, Node endNode) : Rule
   {
+    public Node StartNode => startNode;
+    public Node MidNode => midNode;
+    public Node EndNode => endNode;
+    
     public override IEnumerable<Node> Nodes
     {
       get
@@ -419,14 +423,17 @@ public static class DaySevenProgram
       var other = obj as EquidistantRule;
       if (other is null)
         return false;
-      if (other.midNode != midNode)
+      if (other.MidNode != midNode)
         return false;
-      if (other.startNode == startNode && other.endNode == endNode)
+      if (other.StartNode == startNode && other.EndNode == endNode)
         return true;
-      if (other.startNode == endNode && other.endNode == startNode)
+      if (other.StartNode == endNode && other.EndNode == startNode)
         return true;
       return false;
     }
+
+    // TODO: We should override GetHashCode in a way that's consistent with Equals
+    //public override int GetHashCode() => ToString().GetHashCode();
 
     public override string ToString() =>
       $"{startNode.Name}|{midNode.Name}|{endNode.Name}";
