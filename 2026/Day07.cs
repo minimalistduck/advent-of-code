@@ -3,7 +3,7 @@ public static class DaySevenProgram
   public static void Main(string[] args)
   {
     var lines = File.ReadAllLines(args[1]).ToArray();
-    Func<string, string> mapperFunc = MapperFunc(forPartTwo: false);
+    Func<string, string> mapperFunc = MapperFunc(forPartTwo: true);
 
     Dictionary<string, Node> nodes = new();
     foreach (var line in lines)
@@ -210,8 +210,11 @@ public static class DaySevenProgram
     }
     if (worklist.Any())
     {
-      ExtendedDiagnosis(worklist, nodes);
-      throw new NotSupportedException($"This algorithm is not capable of locating {worklist.Count} of the nodes.");
+      if (!nodes[target].TryResolve().HasValue)
+      {
+        ExtendedDiagnosis(worklist, nodes);
+        throw new NotSupportedException($"This algorithm is not capable of locating {worklist.Count} of the nodes.");
+      }
     }
     var targetLocation = nodes[target].TryResolve().Value;
     Console.WriteLine($"{target} is at {targetLocation}.");
